@@ -5,9 +5,15 @@
 @media(any-pointer:coarse){
   :root{--page:var(--vh);scroll-behavior:auto}
 }
+/* Only enabled after the JS has measured all stops and bound the handlers.
+   Keep scrolling inside the open navigation and native two-finger zoom. */
+:root.paged{overflow-y:hidden;overscroll-behavior-y:none;scroll-behavior:auto;overflow-anchor:none}
+.paged :is(main,footer,.mast:not(.menu-open)){touch-action:pinch-zoom}
 nav{gap:clamp(16px,2.2vw,48px)}
 .photo .portrait,.photo .seoul{position:absolute;inset:0 0 0 auto;width:62%;object-position:48% 15%;transform-origin:50% 40%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
 .photo .portrait{mix-blend-mode:luminosity}
+.portrait > :is(video,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:inherit;mix-blend-mode:normal}
+.portrait .loop-preview{background:var(--night)}
 .photo .seoul{object-position:54% 45%}
 .photo:after{background:linear-gradient(90deg,#0b1829 15%,#0b1829ba 42%,#10233c05 72%),linear-gradient(0deg,#0814269c,transparent 34%)}
 .sign{display:flex;align-items:flex-end;gap:3.5vw;transform:none;right:var(--pad);width:auto;z-index:3;pointer-events:auto}

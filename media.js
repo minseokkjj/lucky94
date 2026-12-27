@@ -8,12 +8,59 @@
   const error = document.querySelector('.error');
   const viewer = document.querySelector('#enlarge');
   const screens = new Map();
+  const loop = document.querySelector('.loop-preview');
+  let watchdog;
+  opening.defaultMuted = true;
+  opening.muted = true;
+  opening.playsInline = true;
+
+  function shouldRunOpening() {
+    const state = screens.get(opening);
+    return state.visible && !state.stopped && !document.hidden && !viewer.open;
+  }
+  // Some Android WebViews require user activation even for silent videos.
+  // Use an animated copy of the same clip if playback fails or stalls.
+  function showLoop() {
+    if (!shouldRunOpening()) return;
+    if (!loop.hasAttribute('src')) loop.src = loop.dataset.src;
+    if (loop.naturalWidth) {
+      loop.hidden = false;
+      sync(opening);
+    }
+  }
+  function hideLoop() {
+    clearTimeout(watchdog);
+    loop.hidden = true;
+  }
+  function watchOpening() {
+    clearTimeout(watchdog);
+    const position = opening.currentTime;
+    watchdog = setTimeout(() => {
+      if (opening.paused || opening.currentTime === position) showLoop();
+    }, 1600);
+  }
+  loop.addEventListener('load', () => {
+    if (opening.paused || opening.readyState < 3 || opening.currentTime === 0) showLoop();
+  });
+  opening.addEventListener('error',showLoop);
+  opening.addEventListener('waiting',watchOpening);
+  opening.addEventListener('stalled',watchOpening);
+  opening.addEventListener('pause',() => {
+    if (shouldRunOpening() && loop.hidden) showLoop();
+  });
+  opening.addEventListener('timeupdate',() => {
+    if (!opening.paused && opening.currentTime > 0 && !loop.hidden) {
+      hideLoop();
+      sync(opening);
+    }
+  });
 
   function sync(video) {
     const { button } = screens.get(video);
     const title = video === opening ? '오프닝' : '보컬 영상';
-    button.classList.toggle('paused',video.paused);
-    button.setAttribute('aria-label',title + (video.paused ? ' 재생' : ' 일시 정지'));
+    const paused = video.paused && (video !== opening || loop.hidden);
+    button.classList.toggle('paused',paused);
+    button.setAttribute('aria-label',title + (paused ? ' 재생' : ' 일시 정지'));
     if (video === lesson) {
       const hear = !lesson.muted && lesson.volume > 0;
       sound.setAttribute('aria-pressed',String(hear));
@@ -21,10 +68,13 @@
     }
   }
   function play(video) {
+    if (video === opening) watchOpening();
     video.play().then(() => {
+      if (video === opening) hideLoop();
       if (video === lesson) error.hidden = true;
       sync(video);
     }).catch(e => {
+      if (video === opening && video.paused) showLoop();
       if (video === lesson && e.name !== 'AbortError' && !video.muted) error.hidden = false;
       sync(video);
     });
@@ -32,6 +82,7 @@
   function update(video) {
     const state = screens.get(video);
     if (!state.visible || document.hidden || viewer.open) {
+      if (video === opening) hideLoop();
       if (video === lesson && !state.visible) video.muted = true;
       video.pause();
     } else if (!state.stopped && video.paused) play(video);
@@ -46,8 +97,11 @@
       video.addEventListener(event,() => sync(video));
     }
     button.addEventListener('click',() => {
-      state.stopped = !video.paused;
-      if (state.stopped) video.pause();
+      state.stopped = !video.paused || (video === opening && !loop.hidden);
+      if (state.stopped) {
+        if (video === opening) hideLoop();
+        video.pause();
+      }
       else play(video);
     });
     sync(video);
@@ -71,6 +125,13 @@
     onScreen();
   }
   update(opening);
+  // Retry directly within a user gesture, preserving explicit pauses.
+  function retryOpening(event) {
+    if (event.target.closest?.('button,a,dialog,summary')) return;
+    if (shouldRunOpening() && opening.paused) play(opening);
+  }
+  document.querySelector('.cover').addEventListener('touchend',retryOpening,{passive:true});
+  document.querySelector('.cover').addEventListener('click',retryOpening);
   const refresh = () => screens.forEach((_,video) => update(video));
   document.addEventListener('visibilitychange',refresh);
   window.addEventListener('pageshow',refresh);

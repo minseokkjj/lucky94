@@ -138,79 +138,111 @@ function settleAt(stop){
   const duration=Math.min(420,180+Math.abs(distance)*.32);
   function step(time){
     const p=clamp((time-start)/duration);
-    scrollNow(from+distance*(1-(1-p)**3));
+    scrollNow(from+distance*curve(p));
     if(p<1)settling=requestAnimationFrame(step);
-    else stopSlide();
+    else {
+      settling=0;
+      destination=null;
+    }
   }
   settling=requestAnimationFrame(step);
 }
+
 function zoomed(){
   return window.visualViewport && window.visualViewport.scale>1.01;
 }
+const root=document.documentElement;
+function enablePaging(){
+  // WebViews can begin native scrolling before touchmove becomes cancelable.
+  // Disable that scroll path up front, and let the browser take over for zoom.
+  root.classList.toggle('paged',stops.length>1 && !zoomed());
+}
+function nearestStop(){
+  return stops.reduce((a,b)=>Math.abs(a.top-scrollY)<=Math.abs(b.top-scrollY)?a:b);
+}
+function ignoreGesture(target){
+  return zoomed() || $('dialog[open]') ||
+    target.closest('nav,dialog,input,textarea,select,[contenteditable]') ||
+    window.getSelection()?.isCollapsed===false;
+}
 function touchStart(event){
-  if(event.touches.length!==1 || zoomed() || event.defaultPrevented ||
-      $('dialog[open]') ||
-      event.target.closest('nav,dialog,input,textarea,select,[contenteditable]') ||
-      window.getSelection()?.isCollapsed===false){
-    swipe=null;
-    return;
+  swipe=null;
+  if(event.touches.length!==1 || event.defaultPrevented || ignoreGesture(event.target))return;
+  if(!stops.length){
+    stops=measureStops();
+    enablePaging();
   }
-  if(!stops.length)stops=measureStops();
   const finger=event.touches[0];
-  const origin=destination || stops.reduce((a,b)=>
-    Math.abs(a.top-scrollY)<=Math.abs(b.top-scrollY)?a:b);
-  if(destination)scrollNow(destination.top);
-  stopSlide();
-  swipe={x:finger.clientX,y:finger.clientY,origin,index:stops.indexOf(origin),from:scrollY};
+  const origin=destination || nearestStop();
+  swipe={x:finger.clientX,y:finger.clientY,origin,turned:false};
+}
+function turnPage(origin,direction){
+  const index=stops.findIndex(s=>s.key===origin.key);
+  if(index<0)return;
+  if(mast.classList.contains('menu-open'))toggleNav(false);
+  if(settling)cancelAnimationFrame(settling);
+  settling=0;
+  destination=null;
+  settleAt(stops[index+direction] || stops[index]);
+}
+function followFinger(event,finger){
+  if(!swipe || !finger)return;
+  if(!swipe.turned){
+    const dy=swipe.y-finger.clientY;
+    const dx=swipe.x-finger.clientX;
+    const threshold=Math.max(24,Math.min(40,innerHeight*.045));
+    if(Math.abs(dy)<threshold || Math.abs(dy)<=Math.abs(dx))return;
+    // A single commit on crossing the threshold, even while the finger is
+    // still down. No amount of trailing movement can trigger a second turn.
+    swipe.turned=true;
+    turnPage(swipe.origin,Math.sign(dy));
+  }
+  if(event.cancelable)event.preventDefault();
 }
 function touchMove(event){
-  if(!swipe)return;
-  if(event.touches.length!==1 || zoomed() || !event.cancelable){
+  if(event.touches.length!==1 || zoomed()){
     swipe=null;
     return;
   }
-  const finger=event.touches[0];
-  const dy=swipe.y-finger.clientY;
-  if(!swipe.vertical){
-    const dx=Math.abs(finger.clientX-swipe.x);
-    if(dx>Math.abs(dy)){
-      if(dx<6)return;
-      swipe=null;
-      return;
-    }
-    if(!dy)return;
-    if(mast.classList.contains('menu-open'))toggleNav(false);
-    swipe.vertical=true;
-  }
-  // Capture only vertical drags. A tap still uses the original buttons,
-  // links and disclosures, and a fling cannot carry past the adjacent stop.
-  event.preventDefault();
-  const target=stops[swipe.index+Math.sign(dy)] || swipe.origin;
-  if(!reducedMotion.matches){
-    const drag=clamp(Math.abs(dy)/(innerHeight*.72));
-    scrollNow(swipe.from+(target.top-swipe.from)*drag);
-  }
+  followFinger(event,event.touches[0]);
 }
 function touchEnd(event){
-  const gesture=swipe;
+  if(event.type==='touchend' && !zoomed())followFinger(event,event.changedTouches[0]);
   swipe=null;
-  if(!gesture?.vertical || zoomed())return;
-  const dy=event.type==='touchcancel'?0:gesture.y-event.changedTouches[0].clientY;
-  const threshold=Math.max(22,Math.min(42,innerHeight*.045));
-  const direction=Math.abs(dy)>=threshold ? Math.sign(dy) : 0;
-  settleAt(stops[gesture.index+direction] || gesture.origin);
 }
-window.addEventListener('touchstart',touchStart,{passive:true});
-window.addEventListener('touchmove',touchMove,{passive:false});
-window.addEventListener('touchend',touchEnd,{passive:true});
-window.addEventListener('touchcancel',touchEnd,{passive:true});
-window.addEventListener('wheel',stopSlide,{passive:true});
+window.addEventListener('touchstart',touchStart,{passive:true,capture:true});
+window.addEventListener('touchmove',touchMove,{passive:false,capture:true});
+window.addEventListener('touchend',touchEnd,{passive:false,capture:true});
+window.addEventListener('touchcancel',touchEnd,{passive:true,capture:true});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',enablePaging);
+
+// Keep keyboard and accessory scrolling available on touch devices.
+let wheelEnd=0;
+window.addEventListener('wheel',event=>{
+  if(!root.classList.contains('paged') || event.ctrlKey || ignoreGesture(event.target) ||
+      Math.abs(event.deltaY)<=Math.abs(event.deltaX))return;
+  if(event.cancelable)event.preventDefault();
+  if(!wheelEnd)turnPage(destination || nearestStop(),Math.sign(event.deltaY));
+  clearTimeout(wheelEnd);
+  wheelEnd=setTimeout(()=>{wheelEnd=0},180);
+},{passive:false});
+document.addEventListener('keydown',event=>{
+  if(!root.classList.contains('paged') || event.defaultPrevented || event.altKey ||
+      event.metaKey || event.ctrlKey || ignoreGesture(event.target))return;
+  const dir={PageUp:-1,ArrowUp:-1,PageDown:1,ArrowDown:1}[event.key];
+  if(!dir)return;
+  event.preventDefault();
+  if(!event.repeat)turnPage(destination || nearestStop(),dir);
+});
 
 // Measure the actual type after font load and rotation. Give a chapter
 // normal flow when the text would crowd its photograph or be clipped.
 function resize(){
-  const previous=destination || swipe?.origin || stops.find(s=>Math.abs(s.top-scrollY)<2);
-  stopSlide();
+  const previous=destination || stops.find(s=>Math.abs(s.top-scrollY)<2) || swipe?.origin;
+  // A toolbar resize is not a new gesture. Retain the one-turn latch.
+  if(settling)cancelAnimationFrame(settling);
+  settling=0;
+  destination=null;
   head=mast.offsetHeight;
   mobile=small.matches;
   if(!mobile && menu.offsetWidth===0)toggleNav(false);
@@ -266,8 +298,9 @@ function resize(){
     points[spread.el.id]=spread.top;
   }
   features=scenes.map(s=>({...s,top:points[s.el.id],height:s.el.offsetHeight}));
-  if(touchDevice.matches || stops.length){
+  if(touchDevice.matches || navigator.maxTouchPoints>0 || stops.length){
     stops=measureStops();
+    enablePaging();
     const updated=previous && stops.find(s=>s.key===previous.key);
     if(updated && !zoomed() && Math.abs(scrollY-updated.top)>1)scrollNow(updated.top);
   }
@@ -376,7 +409,7 @@ function develop(reel,y){
 function paint(){
   frame=0;
   const dy=scrollY-current;
-  current=motion.matches||Math.abs(dy)<.6||Math.abs(dy)>screenH*.42?scrollY:current+dy*.29;
+  current=settling||motion.matches||Math.abs(dy)<.6||Math.abs(dy)>screenH*.42?scrollY:current+dy*.29;
   const y=current;
   progress.style.transform='scaleX('+clamp(y/(pageMax||1))+')';
   let active=null;

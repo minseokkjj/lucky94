@@ -24,9 +24,9 @@
   <link rel="preload" as="font" href="assets/pretendard.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/oh/cover.jpg">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="cinema.css?v=8">
-  <script defer src="app.js?v=8"></script>
-  <script defer src="media.js"></script>
+  <link rel="stylesheet" href="cinema.css?v=9">
+  <script defer src="app.js?v=9"></script>
+  <script defer src="media.js?v=9"></script>
 </head>
 <body>
 <header class="mast">
@@ -53,7 +53,13 @@
   <section id="home" class="intro" aria-label="LUCKY94 소개">
     <div class="cover sticky">
       <div class="photo">
-        <video class="portrait" id="opening" src="assets/oh/opening.mp4" muted autoplay playsinline loop preload="auto" poster="assets/oh/cover.jpg" aria-label="오민석의 오프닝 영상"></video>
+        <div class="portrait">
+          <video id="opening" muted autoplay playsinline webkit-playsinline loop preload="auto" poster="assets/oh/cover.jpg" aria-label="오민석의 오프닝 영상">
+            <source media="(max-width: 900px), (pointer: coarse)" src="assets/oh/opening-light.mp4" type="video/mp4">
+            <source src="assets/oh/opening.mp4" type="video/mp4">
+          </video>
+          <img class="loop-preview" data-src="assets/opening-loop.webp" alt="" hidden>
+        </div>
         <img class="seoul" src="assets/oh/young.webp" alt="낙엽 위에 앉은 어린 오민석" decoding="async">
       </div>
       <div class="coverCopy">
