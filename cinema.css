@@ -1,6 +1,10 @@
 /* Full-screen photography */
 [hidden]{display:none!important}
 :root{--stage:calc(var(--vh) - var(--head))}
+/* A fixed stop needs to fit between the masthead and the browser toolbar. */
+@media(any-pointer:coarse){
+  :root{--page:var(--vh);scroll-behavior:auto}
+}
 nav{gap:clamp(16px,2.2vw,48px)}
 .photo .portrait,.photo .seoul{position:absolute;inset:0 0 0 auto;width:62%;object-position:48% 15%;transform-origin:50% 40%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
 .photo .portrait{mix-blend-mode:luminosity}

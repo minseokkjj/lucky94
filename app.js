@@ -63,9 +63,154 @@ const anchors=$$('nav a');
 let points={}, screenH=0, head=0, pageMax=0, frame=0, current=scrollY;
 let features=[], mobile=small.matches, staticCover=false;
 const amountFormat = new Intl.NumberFormat('en-US');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const touchDevice = matchMedia('(any-pointer: coarse)');
+const reelPadding = .2;
+let stops=[], swipe=null, settling=0, destination=null;
+function featurePosition(s){
+  return s.top+(s.flow ? 0 : screenH*.375);
+}
+
+// Reuse the actual camera positions. A reel may contain five photos in
+// less than three screen heights, so a viewport-sized jump can skip one.
+function measureStops(){
+  const next=[];
+  const visible=Math.max(1,innerHeight-head);
+  function add(key,y){
+    const top=Math.round(Math.min(pageMax,Math.max(0,y)));
+    if(!next.length || top>next[next.length-1].top+2)next.push({key,top});
+  }
+  function reading(key,top,height){
+    add(key,top);
+    // Leave some overlapping text when a page doesn't fit (e.g. large type).
+    const overflow=height-visible;
+    if(overflow<=Math.min(48,visible*.09))return;
+    const steps=Math.ceil(overflow/(visible*.8));
+    for(let i=1;i<=steps;i++)add(key+'-'+i,top+overflow*i/steps);
+  }
+  const start=el=>el.getBoundingClientRect().top+scrollY-head;
+  if(staticCover){
+    const second=start(profile);
+    reading('home',0,second);
+    reading('profile',second,intro.offsetHeight-second);
+  }else{
+    add('home',0);
+    add('profile',points.profile);
+  }
+  for(const section of $$('main > section:not(.intro)')){
+    const reel=reels.find(r=>r.el===section);
+    const feature=features.find(s=>s.el===section);
+    if(reel){
+      const last=reel.takes.length-1;
+      reel.takes.forEach((take,i)=>{
+        const key=section.id+'-'+i;
+        if(!reel.pinned)return reading(key,start(take),take.offsetHeight);
+        // Inverse of the continuous timeline in develop().
+        const pos=i===0 ? 0 : i===last ? 1 : (i+reelPadding)/(last+2*reelPadding);
+        add(key,reel.top+pos*reel.run);
+      });
+    }else if(feature && !feature.flow){
+      add(section.id,featurePosition(feature));
+    }else{
+      reading(section.id,start(section),section.offsetHeight);
+    }
+  }
+  const book=$('.memoir-link');
+  if(book)reading('memoir',start(book),book.offsetHeight);
+  add('end',pageMax);
+  return next;
+}
+
+function stopSlide(){
+  if(settling)cancelAnimationFrame(settling);
+  settling=0;
+  destination=null;
+  swipe=null;
+}
+function scrollNow(top){
+  window.scrollTo({top,behavior:'instant'});
+}
+function settleAt(stop){
+  const from=scrollY, distance=stop.top-from;
+  if(reducedMotion.matches || Math.abs(distance)<2)return scrollNow(stop.top);
+  destination=stop;
+  const start=performance.now();
+  const duration=Math.min(420,180+Math.abs(distance)*.32);
+  function step(time){
+    const p=clamp((time-start)/duration);
+    scrollNow(from+distance*(1-(1-p)**3));
+    if(p<1)settling=requestAnimationFrame(step);
+    else stopSlide();
+  }
+  settling=requestAnimationFrame(step);
+}
+function zoomed(){
+  return window.visualViewport && window.visualViewport.scale>1.01;
+}
+function touchStart(event){
+  if(event.touches.length!==1 || zoomed() || event.defaultPrevented ||
+      $('dialog[open]') ||
+      event.target.closest('nav,dialog,input,textarea,select,[contenteditable]') ||
+      window.getSelection()?.isCollapsed===false){
+    swipe=null;
+    return;
+  }
+  if(!stops.length)stops=measureStops();
+  const finger=event.touches[0];
+  const origin=destination || stops.reduce((a,b)=>
+    Math.abs(a.top-scrollY)<=Math.abs(b.top-scrollY)?a:b);
+  if(destination)scrollNow(destination.top);
+  stopSlide();
+  swipe={x:finger.clientX,y:finger.clientY,origin,index:stops.indexOf(origin),from:scrollY};
+}
+function touchMove(event){
+  if(!swipe)return;
+  if(event.touches.length!==1 || zoomed() || !event.cancelable){
+    swipe=null;
+    return;
+  }
+  const finger=event.touches[0];
+  const dy=swipe.y-finger.clientY;
+  if(!swipe.vertical){
+    const dx=Math.abs(finger.clientX-swipe.x);
+    if(dx>Math.abs(dy)){
+      if(dx<6)return;
+      swipe=null;
+      return;
+    }
+    if(!dy)return;
+    if(mast.classList.contains('menu-open'))toggleNav(false);
+    swipe.vertical=true;
+  }
+  // Capture only vertical drags. A tap still uses the original buttons,
+  // links and disclosures, and a fling cannot carry past the adjacent stop.
+  event.preventDefault();
+  const target=stops[swipe.index+Math.sign(dy)] || swipe.origin;
+  if(!reducedMotion.matches){
+    const drag=clamp(Math.abs(dy)/(innerHeight*.72));
+    scrollNow(swipe.from+(target.top-swipe.from)*drag);
+  }
+}
+function touchEnd(event){
+  const gesture=swipe;
+  swipe=null;
+  if(!gesture?.vertical || zoomed())return;
+  const dy=event.type==='touchcancel'?0:gesture.y-event.changedTouches[0].clientY;
+  const threshold=Math.max(22,Math.min(42,innerHeight*.045));
+  const direction=Math.abs(dy)>=threshold ? Math.sign(dy) : 0;
+  settleAt(stops[gesture.index+direction] || gesture.origin);
+}
+window.addEventListener('touchstart',touchStart,{passive:true});
+window.addEventListener('touchmove',touchMove,{passive:false});
+window.addEventListener('touchend',touchEnd,{passive:true});
+window.addEventListener('touchcancel',touchEnd,{passive:true});
+window.addEventListener('wheel',stopSlide,{passive:true});
+
 // Measure the actual type after font load and rotation. Give a chapter
 // normal flow when the text would crowd its photograph or be clipped.
 function resize(){
+  const previous=destination || swipe?.origin || stops.find(s=>Math.abs(s.top-scrollY)<2);
+  stopSlide();
   head=mast.offsetHeight;
   mobile=small.matches;
   if(!mobile && menu.offsetWidth===0)toggleNav(false);
@@ -121,13 +266,20 @@ function resize(){
     points[spread.el.id]=spread.top;
   }
   features=scenes.map(s=>({...s,top:points[s.el.id],height:s.el.offsetHeight}));
+  if(touchDevice.matches || stops.length){
+    stops=measureStops();
+    const updated=previous && stops.find(s=>s.key===previous.key);
+    if(updated && !zoomed() && Math.abs(scrollY-updated.top)>1)scrollNow(updated.top);
+  }
   current=scrollY;
   request();
 }
 function jump(hash,instant=false){
+  stopSlide();
   const key=hash.substring(1);
   if(!(key in points))return;
-  window.scrollTo({top:points[key]+(!motion.matches && scenes.some(s=>s.el.id===key && !s.flow) ? screenH*.375 : 0),behavior:instant||motion.matches?'instant':'smooth'});
+  const feature=features.find(s=>s.el.id===key);
+  window.scrollTo({top:feature ? featurePosition(feature) : points[key],behavior:instant||motion.matches?'instant':'smooth'});
 }
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -202,7 +354,7 @@ function spreadMotion(spread,y){
 function develop(reel,y){
   const p=clamp((y-reel.top)/reel.run);
   const steps=reel.takes.length-1;
-  const position=p*(steps+.40)-.20;
+  const position=p*(steps+2*reelPadding)-reelPadding;
   const active=Math.max(0,Math.min(steps,Math.round(position)));
   for(let i=0;i<=steps;i++){
     const take=reel.takes[i], photo=reel.photos[i];
