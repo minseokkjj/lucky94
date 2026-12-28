@@ -17,7 +17,7 @@
       ['2007.11.03','선행상'],['2007.12.29','교과우수상 · 국어'],['2008.05.15','선행상'],['2008.07.21','교과우수상 · 미술'],['2009.10.06','봉사상'],['2010.02.11','3년 정근상']
     ]},
     {school:'천안두정고등학교',days:602,note:'근면상',photo:'assets/research/dujeong.jpg',entries:[
-      ['2011.02.11','선행상 · 봉사부문'],['2011.12.26','봉사상'],['2012.07.20','봉사상'],['2012.07.20','자기주도적학습상 최우수상(1위)'],['2013.02.07','근면상'],['2013 졸업식','한서대학교 총장상','본인 제공']
+      ['2011.02.11','선행상 · 봉사부문'],['2011.12.26','봉사상'],['2012.07.20','봉사상'],['2012.07.20','자기주도적학습상 최우수상(1위)'],['2013.02.07','근면상'],['2013 졸업식','한서대학교 총장상']
     ]}
   ];
   // All strings are local editorial data. The dialogs do not load external material.
@@ -75,7 +75,7 @@
   const names=Object.keys(papers);
   function school(){
     const awards=years.map(y=>'<article class="school-year"><header><img src="'+y.photo+'" alt="'+y.school+' 재학 시절" width="63" height="80"><div><h3>'+y.school+'</h3><p>'+y.days.toLocaleString('ko')+'일 · '+y.note+'</p></div><b>'+y.entries.length+'건</b></header><ol>'+y.entries.map(([date,award,note])=>'<li><time>'+date+'</time><strong>'+award+(note?'<small>'+note+'</small>':'')+'</strong></li>').join('')+'</ol></article>').join('');
-    return '<h2 id="folio-title">수업일 2,527일.<br><em>결석 0일, 수상 33건.</em></h2><p class="summary">초등학교 6년 개근상과 로켓과학 금상, 중학교 로켓과학 은상, 고등학교 자기주도적학습상 1위. 2013년 고등학교 졸업식에서는 한서대학교 총장상을 받았다.</p><p class="source-note">학교생활기록부 수상 32건과 본인이 전한 총장상 1건을 담았다. 출결은 세 학교의 결석일수 기준이며 지각·조퇴·결과는 별도 항목이다.</p>'+awards;
+    return '<h2 id="folio-title">수업일 2,527일.<br><em>결석 0일, 수상 33건.</em></h2><p class="summary">초등학교 6년 개근상과 로켓과학 금상, 중학교 로켓과학 은상, 고등학교 자기주도적학습상 1위. 2013년 고등학교 졸업식에서는 한서대학교 총장상을 받았다.</p><p class="source-note">출결은 세 학교의 결석일수 기준이며 지각·조퇴·결과는 별도 항목이다.</p>'+awards;
   }
   function show(key){
     const item=papers[key];
