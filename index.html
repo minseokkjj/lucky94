@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#101e30">
   <meta name="description" content="오민석 포트폴리오. 보라매병원 방사선사, 그리즐리즈 단장, MIN COMPANY 대표. 기회가 왔을 때, 저는 늘 타석에 있었습니다.">
   <title>오민석 | LUCKY94 — 90% LUCK. 10% TIMING.</title>
@@ -12,7 +13,7 @@
   <meta property="og:site_name" content="LUCKY94">
   <meta property="og:url" content="https://minseokkjj.github.io/lucky94/">
   <meta property="og:title" content="오민석, 한 사람이 곧 하나의 산업이다">
-  <meta property="og:description" content="보라매병원 방사선사, 야구단장, 투자자, AI 기업 대표. 본인은 이 모든 걸 ‘90% 운’으로 설명한다.">
+  <meta property="og:description" content="보라매병원 혈관조영실 방사선사, 야구단장, 투자자, AI 기업 대표. 본인은 이 모든 걸 ‘90% 운’으로 설명한다.">
   <meta property="og:image" content="https://minseokkjj.github.io/lucky94/assets/share/minseok-94.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -23,18 +24,23 @@
   <link rel="preload" as="font" href="assets/anton.ttf" type="font/ttf" crossorigin>
   <link rel="preload" as="font" href="assets/pretendard.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/oh/cover.jpg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=10">
   <link rel="stylesheet" href="cinema.css?v=9">
-  <script defer src="app.js?v=9"></script>
+  <link rel="stylesheet" href="research.css?v=10">
+  <script defer src="app.js?v=10"></script>
+  <script defer src="research.js?v=10"></script>
+  <script defer src="assets/research/wrist.js"></script>
   <script defer src="media.js?v=9"></script>
 </head>
 <body>
 <header class="mast">
   <a href="#home" class="wordmark" aria-label="Lucky 94 첫 화면">LUCKY<i>94</i></a>
   <nav aria-label="포트폴리오" id="nav">
-    <a href="#profile">유년기</a>
+    <a href="#profile">성장기</a>
     <a href="#baseball">야구</a>
-    <a href="#career">커리어</a>
+    <a href="#career">약력</a>
+    <a href="#research">방사선학</a>
+    <a href="#papers">연구 목록</a>
     <a href="#investment">투자</a>
     <a href="#hobbies">취미</a>
     <a href="#vocal">보컬</a>
@@ -60,7 +66,10 @@
           </video>
           <img class="loop-preview" data-src="assets/opening-loop.webp" alt="" hidden>
         </div>
-        <img class="seoul" src="assets/oh/young.webp" alt="낙엽 위에 앉은 어린 오민석" decoding="async">
+        <div class="seoul">
+          <img src="assets/oh/young.webp" alt="낙엽 위에 앉은 어린 오민석">
+          <img src="assets/oh/family.webp" alt="부모님과 어린 시절의 오민석">
+        </div>
       </div>
       <div class="coverCopy">
         <div class="kicker"><span class="slashes" aria-hidden="true"></span> 오민석 &nbsp; / &nbsp; MIN-SEOK OH</div>
@@ -76,31 +85,15 @@
         <button type="button" class="transport" aria-label="오프닝 일시 정지" aria-controls="opening"></button>
       </div>
       <div class="identity" id="profile">
-        <div class="kicker"><span class="slashes"></span> SEOUL TO CHEONAN &nbsp; / &nbsp; 1994</div>
-        <h2>
-          <span>어릴 때부터</span>
-          <span><em>서울을 내려다봤다.</em></span>
-        </h2>
-        <p>1994년 여름, 묘시에 태어났다. 생애 첫 서울 전망을 삼양동 달동네에서 누렸다. 2층엔 조부모님이 살았고, 다정한 부모님과 나는 1층에 세 들어 살았다.</p>
-        <p>유치원 입학을 앞두고 아버지가 천안공과대학 교수로 임용됐다. 대학은 교수 한 분을 영입했고, <strong>천안은 인재 두 명을 얻었다.</strong></p>
+        <div class="kicker"><span class="slashes"></span>1994 — 2013 &nbsp; / &nbsp; 서울에서 천안으로</div>
+        <h2><span>12년 동안</span><span>결석은 <em>0일.</em></span></h2>
+        <p>서울 삼양동에서 천안으로. 내 인생 최초의 장기 투자자는 부모님이었다. 초중고 수업일은 모두 <strong>2,527일.</strong></p>
+        <p>고1 생활기록부에 나란히 적힌 두 칸.<br>특기는 <strong>야구</strong>, 장래희망은 <strong>방사선사</strong>. 둘 다 아직 하고 있다.</p>
+        <button class="folio-link" type="button" data-entry="school" aria-haspopup="dialog">6년 개근상부터 총장상까지 · 수상 33건 <b>↗</b></button>
       </div>
       <div class="ribbon" aria-hidden="true">
         <div class="tape"><div><b>RADIOLOGIC TECHNOLOGIST</b><i></i><b>BASEBALL GM</b><i></i><b>INVESTOR</b><i></i><b>AI BUILDER</b><i></i><b>EARLY ADOPTER</b><i></i><b>MIN COMPANY FOUNDER</b><i></i></div></div>
       </div>
-    </div>
-  </section>
-
-  <section id="family" class="reel memory" aria-label="부모님과 나" style="--distance:calc(var(--vh) * 1.04)">
-    <div class="theatre">
-      <article class="take child">
-        <div class="picture"><img src="assets/oh/baby.webp" alt="아기 때의 오민석" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>SEOUL &nbsp; / &nbsp; 1994</div><h2>내 인생 최초의<br><em>장기 투자자들.</em></h2><p>아직 목도 못 가누던 시절,<br>내 가능성을 알아본 두 사람이 있었다.</p></div>
-      </article>
-      <article class="take parents">
-        <div class="picture"><img src="assets/oh/family.webp" alt="부모님과 한 이불을 덮고 찍은 가족사진" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>TO MY PARENTS</div><h2>나를 믿어 주는 일이<br><em>두 분에겐 일상이었다.</em></h2><p>삼양동 그 집에서 천안까지, 사는 곳이 바뀌어도<br class="wide"> 돌아갈 집은 늘 두 분이 계신 곳이었다.</p></div>
-      </article>
-      <div class="timeline" aria-hidden="true"><i></i><i></i></div>
     </div>
   </section>
 
@@ -112,53 +105,135 @@
       <div class="feature-text">
         <div class="kicker"><span class="slashes"></span> BASEBALL &nbsp; / &nbsp; GENERAL MANAGER</div>
         <h2>세 개의 팀.<br><em>두 번의 창단.</em></h2>
-        <p>누군가 팀을 만들어 줄 때까지 기다리기엔 야구가 너무 하고 싶었다. 성성중에서 첫 팀을 만들고, 한서대 야구 동아리 회장을 거쳐 대학 선배들과 그리즐리즈를 창단했다. 지금도 단장으로 뛴다.</p>
+        <p>성성중에서 친구들을 모아 첫 팀을 꾸렸다. 한서대에선 매주 금요일 오후 두 시가 훈련 시간이었다. 그때 함께 뛰던 선배들과 그리즐리즈를 창단했다. 지금도 단장으로 뛴다.</p>
         <ul class="teams">
           <li><strong>성성유니온즈</strong> 성성중학교 · 창단</li>
-          <li><strong>크라이시스</strong> 한서대학교 · 회장</li>
+          <li><strong>크라이시스</strong> 한서대 · 회장 · 2015 결산 발표</li>
           <li><strong>그리즐리즈 <img src="assets/oh/crest.webp" alt="그리즐리즈 엠블럼" loading="lazy" decoding="async"></strong> 공동 창단 · 현 단장</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="career" class="feature career">
-    <div class="scene sticky">
-      <div class="visual"><img src="assets/oh/medic.webp" alt="근무복을 입은 오민석" loading="lazy"></div>
-      <button type="button" class="expand" data-zoom="assets/oh/medic.webp" aria-label="병원에서 찍은 사진 크게 보기"></button>
-      <div class="feature-text">
-        <div class="kicker"><span class="slashes"></span> BORAMAE HOSPITAL &nbsp; / &nbsp; SINCE 2017</div>
-        <h2>운이 내 대신<br><em>밤을 새진 않았다.</em></h2>
-        <p>보라매병원 일반촬영실 야간근무 당시 코로나19 확진 환자의 병동 이동식 X선 촬영을 전담했다. 이후 생활치료센터에서도 근무했다.</p>
-        <p>CT실에선 새벽마다 장비를 켜고 전날 남은 3D 영상 작업을 마쳤다. 지금은 혈관조영실에서 일한다.</p>
-        <div class="byline">일반촬영실 <i>→</i> CT실 <i>→</i> 혈관조영실</div>
-      </div>
+  <section id="career" class="folio-page bio" aria-labelledby="bio-head">
+    <div class="bio-art">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+        <clipPath id="suit" clipPathUnits="objectBoundingBox">
+          <path transform="scale(.003333333 .0025)" d="M0 400V319 Q20 313 62 294L84 269L85 266Q78 251 73 234Q60 239 63 217Q54 192 54 167Q48 155 48 132Q40 105 56 79Q72 47 119 43Q136 28 160 34L193 41Q214 46 228 68Q263 96 245 166Q250 167 242 194L239 211Q244 229 232 227Q227 244 221 259L241 283Q255 295 300 306V400Z"/>
+        </clipPath>
+      </defs></svg>
+      <div class="aperture"></div>
+      <div class="headshot"><img src="assets/research/minseok.jpg" alt="정장에 파란색 넥타이를 착용한 오민석" width="300" height="400"></div>
+      <img class="autograph" src="assets/signature.svg" alt="">
+    </div>
+    <div class="bio-copy">
+      <div class="kicker"><span class="slashes"></span> RADIOLOGIC TECHNOLOGIST</div>
+      <h2 id="bio-head">방사선사 <em>오민석</em></h2>
+      <p class="hospital">서울대학교병원 운영 서울특별시보라매병원<br>영상의학과 <strong>혈관조영실</strong> · Angio</p>
+      <dl class="positions">
+        <div><dt>학력·면허</dt><dd>한서대학교 방사선학과 졸업<br>2017. 02. 28. 방사선사 면허 취득</dd></div>
+        <div><dt>근무 이력</dt><dd><b>현</b> 혈관조영실 <br><i>전</i> 일반촬영실 · CT실</dd></div>
+        <div><dt>영상의학과</dt><dd><b>현</b> 학술팀　<i>전</i> 업무추진팀<br>일반촬영실 4번방 신규 장비 세팅 총괄</dd></div>
+        <div><dt>외부 활동</dt><dd><i>전</i> 보라매파트너스 조직문화파트<br><small>2023. 06. — 2025. 05.</small></dd></div>
+      </dl>
+      <a href="https://snurad.snu.ac.kr/main/index.php?m_cd=10&amp;ssk_id=3" class="source-link" target="_blank" rel="noopener noreferrer">영상의학과 구성원 ↗</a>
     </div>
   </section>
 
-  <section id="archive" class="reel records" aria-label="방사선사 오민석의 현장 기록" style="--distance:calc(var(--vh) * 2.41)">
+  <section id="archive" class="reel records clinical" aria-label="면허와 임상 현장" style="--distance:calc(var(--vh) * 1.46)">
     <div class="theatre">
       <article class="take document license">
         <div class="picture"><img src="assets/oh/license.webp" alt="오민석의 방사선사 면허증 전체" width="1098" height="1460" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>01 &nbsp; / &nbsp; 2017. 02. 28.</div><h2>방사선사 면허.<br><em>꿈이 직함이 됐다.</em></h2><p>중학생 때부터 병원에서 일하고 싶었다. 한서대학교 방사선학과를 졸업하고 내 이름이 찍힌 면허증을 받았다.</p></div>
+        <div class="script"><div class="kicker"><span class="slashes"></span>2017. 02. 28. &nbsp; / &nbsp; LICENSE</div><h2>진로희망란에서<br><em>면허증으로.</em></h2><p>고등학교 때 진로희망란에 쓴 네 글자, 방사선사. 한서대 방사선학과에서 공부하고 국가시험에 합격해 내 이름으로 면허를 받았다.</p></div>
       </article>
       <article class="take work">
-        <div class="picture"><img src="assets/oh/general.webp" alt="일반촬영실에서 검사 장비를 잡고 근무하는 오민석" width="1234" height="1212" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>02 &nbsp; / &nbsp; RADIOGRAPHY</div><h2>일반촬영실 근무.<br><em>내 첫 현장.</em></h2><p>2017년 10월 10일, 보라매병원 첫 출근. 병원의 모든 게 낯설던 신입이 1년 뒤엔 야간근무를 맡았다. 그 사이 가장 자주 꺼내 쓴 재능은 성실함이었다.</p></div>
+        <div class="picture"><img src="assets/oh/general.webp" alt="일반촬영실에서 촬영 장비를 조정하고 있는 오민석" width="1234" height="1212" loading="lazy" decoding="async"></div>
+        <div class="script"><div class="kicker"><span class="slashes"></span>2017. 10. 10. &nbsp; / &nbsp; RADIOGRAPHY</div><h2>첫 출근은<br><em>일반촬영실.</em></h2><p>처음엔 장비도, 병원의 하루도 낯설었다. 1년 뒤엔 야간근무를 맡았다. 일반촬영실 4번방에 새 장비를 들일 때는 내가 세팅을 총괄했다.</p>
+        <button type="button" class="folio-link" data-zoom="assets/oh/general.webp" aria-label="일반촬영실 근무 사진 크게 보기">근무 사진 확대 <b>＋</b></button></div>
       </article>
-      <article class="take conference">
-        <div class="picture"><img src="assets/oh/congress.webp" alt="제25회 대한CT영상기술학회 춘계학술대회 발표 현장" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>03 &nbsp; / &nbsp; CT RESEARCH</div><h2>평소엔 영상을 찍고,<br><em>이날은 마이크를 잡았다.</em></h2><p>제25회 대한CT영상기술학회 춘계학술대회에 논문을 제출하고, 선상골절 환자의 3D 볼륨 렌더링 영상을 알고리즘별로 비교한 연구를 발표했다.</p></div>
+      <article class="take practice">
+        <div class="picture"><img src="assets/oh/medic.webp" alt="병원에서 근무복을 입은 오민석" loading="lazy"></div>
+        <div class="script"><div class="kicker"><span class="slashes"></span> NIGHT SHIFT &nbsp; / &nbsp; CT</div><h2>운이 내 대신<br><em>밤을 새진 않았다.</em></h2><p>코로나19 때는 밤마다 병동으로 장비를 밀고 가 확진 환자의 이동식 X선 촬영을 전담했다. 생활치료센터에서도 일했다.</p><p>CT실로 옮긴 뒤엔 동료들이 오기 전 조영제를 채우고 전날 남은 3D 영상 작업을 마쳤다.</p>
+        <button type="button" class="folio-link" data-zoom="assets/oh/medic.webp" aria-label="병원에서 찍은 사진 크게 보기">근무 사진 확대 <b>＋</b></button></div>
       </article>
+      <div class="timeline" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="folio-page ct" id="research" aria-labelledby="research-head">
+    <div class="instrument">
+      <div class="orbit">
+        <img src="assets/research/wrist.webp" width="1100" height="1200" alt="오른손의 손목뼈와 아래팔뼈 해부 모형" loading="lazy">
+        <canvas data-wrist aria-label="오른손 해부 모형 회전. 좌우로 끌거나 방향키를 누르세요." tabindex="0"></canvas>
+        <div class="scan" aria-hidden="true"></div>
+        <button data-wrist-reset type="button" aria-label="모형 각도 초기화">↺ 초기화</button>
+        <span class="hint">↔　좌우로 돌려보기</span>
+      </div>
+      <span class="model-id">R &nbsp; / &nbsp; WRIST</span>
+      <a href="assets/research/credits.txt" target="_blank" rel="noopener" class="model-credit">교육용 해부 모형 · BodyParts3D ↗</a>
+    </div>
+    <div class="ct-copy">
+      <div class="kicker"><span class="slashes"></span>CT &nbsp; / &nbsp; 3D VOLUME RENDERING</div>
+      <h2 id="research-head">매끈한 영상에<br><em>가려진 한 줄.</em></h2>
+      <p>손목뼈에 가느다란 금이 갔다. CT 단면을 쌓아 만든 3차원 영상에선 골절선이 흐려지기도 한다. 뼈의 경계를 더 선명하게 재구성하면 어떨까?</p>
+      <p>손목 선상골절 환자 <strong>30명</strong>의 CT를 두 가지 알고리즘으로 재구성했다. 경력 10년 이상의 방사선사 <strong>5명</strong>이 영상을 평가했다.</p>
+      <a class="folio-link" href="#comparison">두 알고리즘 비교 <b>↓</b></a>
+    </div>
+  </section>
+
+  <section class="folio-page comparison" id="comparison" aria-labelledby="result-head">
+    <div class="result-copy">
+      <div class="kicker"><span class="slashes"></span> RESULTS &nbsp; / &nbsp; 손목 선상골절</div>
+      <h2 id="result-head">가장 큰 차이는<br><em>골절선의 선명도.</em></h2>
+      <p>골절 경계가 얼마나 또렷한지 묻는 항목에서 두 방식의 차이는 5점 만점에 <strong>1.39점</strong>이었다. 손목의 가는 골절선을 살필 때 Bone을 추가로 활용할 근거가 됐다.</p>
+      <button class="folio-link" type="button" data-entry="wrist" aria-haspopup="dialog">연구 방법과 한계 <b>↗</b></button>
+    </div>
+    <figure class="evidence">
+      <figcaption>3차원 영상 평가 <span>평균 점수 · 5점 만점</span></figcaption>
+      <div class="legend"><span>Bone</span><span>Standard</span></div>
+      <div class="scorebars"></div>
+      <small>오민석 외 4인 · 연구 원고 표 6, 학회 발표자료 12쪽</small>
+    </figure>
+  </section>
+
+  <section id="presentation" class="folio-page congress" aria-labelledby="congress-head">
+    <div class="congress-photo">
+      <img src="assets/oh/congress.webp" width="1315" height="658" loading="lazy" alt="제25회 대한CT영상기술학회 춘계학술대회 무대와 오민석의 발표 표지">
+      <button type="button" class="expand" data-zoom="assets/oh/congress.webp" aria-label="학회 발표 현장 크게 보기"></button>
+    </div>
+    <div class="congress-copy">
+      <div class="kicker"><span class="slashes"></span>2024. 04. 27. &nbsp; / &nbsp; 춘천</div>
+      <h2 id="congress-head">CT실에서 <em>학회 연단으로.</em></h2>
+      <p>춘천, 강원대학교 백령아트센터. 제25회 대한CT영상기술학회 춘계학술대회에서 제1저자로 연단에 올라 손목 골절선 연구를 발표했다.</p>
+      <div class="links"><a href="https://ebook-product.kyobobook.co.kr/scholar/4010069093653" target="_blank" rel="noopener noreferrer">초록집 43–45쪽 ↗</a><a href="https://webzine.krta.or.kr/healthy-organization/2024-대한ct영상기술학회-제25회-춘계학술대회-개최/" target="_blank" rel="noopener noreferrer">학회 개최 기록 ↗</a></div>
+    </div>
+  </section>
+
+  <section id="papers" class="folio-page paper-index" aria-labelledby="papers-head">
+    <div class="index-head">
+      <div class="kicker"><span class="slashes"></span> RESEARCH &nbsp; / &nbsp; 01 — 04</div>
+      <h2 id="papers-head">연구와 발표</h2>
+      <p>대학에서 복부지방 두께를 재던 일은 병원에서 새 질문으로 이어졌다. 촬영 조건을 바꾸면 같은 몸이 어떻게 다르게 보일까?</p>
+    </div>
+    <div class="papers-list">
+      <button data-entry="wrist" aria-haspopup="dialog"><span>01</span><span><small>2024 &nbsp; CT 학회 · 제1저자 · 구연 발표</small><strong>손목 골절선과 3D 재구성</strong></span><b>↗</b></button>
+      <button data-entry="neck" aria-haspopup="dialog"><span>02</span><span><small>2023 &nbsp; 대한방사선사 학술대회 · 공저자</small><strong>경추 촬영을 위한 X선 입사각</strong></span><b>↗</b></button>
+      <button data-entry="chest" aria-haspopup="dialog"><span>03</span><span><small>공동 연구 원고 · 공저자</small><strong>흉부 촬영의 선량과 화질</strong></span><b>↗</b></button>
+      <button data-entry="student" aria-haspopup="dialog"><span>04</span><span><small>한서대학교 방사선학과 · 학부 공동 발표</small><strong>초음파와 CT로 잰 복부지방</strong></span><b>↗</b></button>
+    </div>
+  </section>
+
+  <section id="partners" class="reel records" aria-label="보라매파트너스 활동" style="--distance:calc(var(--vh) * 0.88)">
+    <div class="theatre">
       <article class="take document">
         <div class="picture"><img src="assets/oh/appointment.webp" alt="보라매파트너스 조직문화파트 임명장 발췌" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>04 &nbsp; / &nbsp; 2023. 06. — 2025. 05.</div><h2>보라매파트너스.<br><em>동료를 위한 2년.</em></h2><p>부서장 추천으로 조직문화파트에 합류했다. 이번 과제는 매일 함께 출근하는 동료들의 근무 만족도를 높이는 일.</p></div>
+        <div class="script"><div class="kicker"><span class="slashes"></span>2023. 06. — 2025. 05.</div><h2>전 보라매파트너스.<br><em>동료를 위한 2년.</em></h2><p>부서장 추천으로 조직문화파트에 합류했다. 이번 과제는 매일 함께 출근하는 동료들의 근무 만족도를 높이는 일이었다.</p></div>
       </article>
       <article class="take camp">
         <div class="picture"><img src="assets/oh/camp.webp" alt="보라매파트너스 활동으로 참여한 가족캠프 단체사진" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>05 &nbsp; / &nbsp; BORAMAE PARTNERS</div><h2>보라매파트너스<br><em>가족캠프.</em></h2><p>보라매파트너스 활동으로 동료들과 가족캠프에 함께했다. 매일 촬영하는 사람이지만, 이날만큼은 나도 사진 속에 있다.</p></div>
+        <div class="script"><div class="kicker"><span class="slashes"></span> BORAMAE PARTNERS</div><h2>보라매파트너스<br><em>가족캠프.</em></h2><p>보라매파트너스 활동으로 동료들과 가족캠프에 함께했다. 매일 촬영하는 사람이지만, 이날만큼은 나도 사진 속에 있다.</p></div>
       </article>
-      <div class="timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="timeline" aria-hidden="true"><i></i><i></i></div>
     </div>
   </section>
 
@@ -410,9 +485,13 @@
 </main>
 <footer>
   <a href="#home" class="wordmark" aria-label="Lucky 94 첫 화면">LUCKY<i>94</i></a>
-  <small>오민석 제공 사진·영상 및 투자 기록 · 일부 단독 사진은 비율 보정 · <a href="assets/gear/credits.txt" target="_blank" rel="noopener">기기 사진 출처 ↗</a></small>
+  <small>오민석 제공 사진·영상 및 투자 기록 · <a href="assets/research/credits.txt" target="_blank" rel="noopener">프로필과 해부 모형 출처 ↗</a> · <a href="assets/gear/credits.txt" target="_blank" rel="noopener">기기 사진 출처 ↗</a></small>
   <a class="back" href="#home">처음으로</a>
 </footer>
+<dialog id="folio" aria-labelledby="folio-title">
+  <div class="folio-mast"><span>LUCKY<i>94</i> &nbsp; / &nbsp; <span id="folio-category"></span></span><button autofocus type="button" aria-label="기록 닫기">닫기 <span aria-hidden="true">×</span></button></div>
+  <div class="folio-body"></div>
+</dialog>
 <dialog id="enlarge" aria-label="사진 확대">
   <button type="button" aria-label="닫기" autofocus>×</button>
   <img alt="">

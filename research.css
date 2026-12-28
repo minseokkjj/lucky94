@@ -1,0 +1,355 @@
+/* LUCKY94 · clinical portfolio */
+@media (min-width:1001px) and (min-aspect-ratio:4/5){
+  nav{gap:clamp(14px,1.75vw,46px)}
+  nav a{font-size:clamp(.9rem,1.09vw,1.4rem)}
+}
+:root{--accent:#e8c58d;--sep:#d4e3ef35;--fog:#b5c6d7;--navy:#0a1728}
+body:has(#folio[open]){overflow:hidden}
+button,a{-webkit-tap-highlight-color:transparent}
+a:active,button:active{color:var(--brass)}
+.seoul{overflow:hidden;mix-blend-mode:luminosity}
+.photo .seoul img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;mix-blend-mode:normal}
+.photo .seoul img+img{opacity:0;object-position:49% 48%}
+.identity{pointer-events:auto}
+.identity .kicker{letter-spacing:.14em}
+.identity h2{font-size:clamp(2.65rem,min(5vw,9.3svh),7.3rem);letter-spacing:-.063em}
+.identity p{max-width:25em;line-height:1.68}
+.identity strong{color:var(--accent)}
+.folio-link,.links a,.source-link{display:inline-flex;min-height:42px;align-items:center;gap:1.3em;border-bottom:1px solid currentColor;font-weight:650;letter-spacing:-.01em;color:var(--accent);font-size:clamp(.91rem,1.14vw,1.36rem);line-height:1.35}
+.folio-link{margin-top:clamp(12px,2.1svh,34px)}
+.folio-link b{font-weight:400;font-size:1.25em;transition:translate .35s}
+.folio-link:hover b{translate:3px -2px}
+.folio-link:hover,.links a:hover,.source-link:hover{color:white}
+.links{display:flex;flex-wrap:wrap;gap:.45em 1.65em;margin-top:1.3em}
+.links a,.source-link{font-size:clamp(.87rem,1.03vw,1.23rem);min-height:36px}
+.source-link{color:var(--fog)}
+.folio-page{min-height:var(--stage);isolation:isolate;display:grid;align-items:center;padding:clamp(36px,6.3svh,130px) var(--pad);grid-template-columns:46% 48%;justify-content:space-between;overflow:hidden}
+.folio-page h2{font-size:clamp(2.34rem,min(4.6vw,8.45svh),7.4rem);line-height:1.17;letter-spacing:-.065em}
+.folio-page p{max-width:26em;line-height:1.72;margin-top:1.22em}
+.folio-page p strong{color:var(--paper);font-weight:720}
+.folio-page figure,.folio-page dl,.folio-page dd{margin:0}
+.folio-page .kicker{font-size:clamp(.76rem,1vw,1.25rem);line-height:1.4;flex-wrap:wrap}
+/* A radiology portrait mounted in an aperture of fine scanner arcs. */
+.bio{background:radial-gradient(ellipse 55% 76% at 77% 47%,#233d55,transparent 79%),linear-gradient(100deg,#081527,#102439)}
+.bio-art{position:absolute;inset:0 0 0 auto;width:52%;display:grid;place-items:center;z-index:-1}
+.bio-copy{grid-column:1/2}
+.aperture,.aperture:before,.aperture:after{border:1px solid #c8e6ff40;border-radius:50%;position:absolute;aspect-ratio:1}
+.aperture{width:min(100%,87svh);background:radial-gradient(circle,#668397 0,#345673 42%,#0b253c9c 60%,#83a7c622 64%,#1c36505c 64.4%,#0b182963 68%,transparent 68.5%)}
+.aperture:before{content:'';inset:2%;background:repeating-conic-gradient(#d4d4b798 0deg .17deg,transparent .2deg 3deg);mask-image:radial-gradient(transparent 67%,#000 67.5%)}
+.aperture:after{content:'';inset:10%;box-shadow:0 0 0 2vw #203f6129}
+.headshot{width:min(80%,61svh);aspect-ratio:3/4;position:absolute;top:9%;mask-image:linear-gradient(#000 87%,transparent 99.8%);filter:drop-shadow(0 12px 24px #06142451)}
+.headshot img{width:100%;height:100%;display:block;filter:saturate(.74);clip-path:url(#suit)}
+.bio-art .autograph{position:absolute;width:37%;bottom:9%;right:7%;rotate:-7deg;filter:drop-shadow(0 3px 5px #051521aa)}
+.bio h2{white-space:nowrap}
+.bio .hospital{line-height:1.5;margin-top:1em}
+.bio .positions{margin:clamp(20px,3.6svh,60px) 0 .74em;border-top:1px solid var(--sep)}
+.positions>div{display:grid;grid-template-columns:minmax(6.5em,31%) 1fr;padding:clamp(10px,1.68svh,28px) 0;align-items:baseline;border-bottom:1px solid var(--sep);font-size:clamp(.985rem,min(1.29vw,2.31svh),1.68rem);line-height:1.52;font-weight:540}
+.positions dt,.positions b{color:var(--accent);font-weight:700}
+.positions dd :is(i,b){font-size:.88em;margin-right:.3em}
+.positions dd i,.positions small{color:var(--fog)}
+.positions small{font-size:.86em;letter-spacing:.025em}
+.clinical .theatre,.clinical .picture{background:#102236}
+.clinical .practice .picture img{mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent);filter:sepia(.12) saturate(.8)}
+.clinical .practice .script p+p{margin-top:.72em}
+.clinical .script p{max-width:24em}
+.pinned .take:not(.active) .script{pointer-events:none}
+/* Research, right wrist */
+.ct{background:radial-gradient(ellipse 55% 72% at 74% 51%,#1a3953,#081728 85%)}
+.ct-copy{grid-column:1/2}
+.instrument{position:absolute;inset:0 0 0 auto;width:52%;display:grid;align-items:center;justify-items:center;isolation:isolate}
+.instrument:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#a5c6dd12 1px,transparent 1px),linear-gradient(#a5c6dd12 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse closest-side,black,transparent 140%)}
+.instrument:after{content:'';position:absolute;inset:9% 12% 11%;z-index:-1;background:repeating-linear-gradient(#b3c9db70 0 1px,transparent 1px 2.5%) 0 0/6px 100% no-repeat,repeating-linear-gradient(#b3c9db96 0 1px,transparent 1px 12.5%) 0 0/13px 100% no-repeat;opacity:.68}
+.orbit{position:relative;aspect-ratio:11/12;width:min(100%,calc(var(--stage) * .89));max-height:100%}
+.orbit img,.orbit canvas{width:100%;height:100%;position:absolute;inset:0;mask-image:linear-gradient(transparent,#000 16%,#000 80%,transparent);display:block}
+.orbit canvas{touch-action:pan-y pinch-zoom;cursor:grab;outline-offset:-2rem}
+.orbit canvas:active{cursor:grabbing}
+.orbit.has-orbit img{visibility:hidden}
+.orbit button,.hint,.model-id,.model-credit{color:#bed0df;font-size:clamp(.8rem,1vw,1.1rem);letter-spacing:.015em;font-weight:540;line-height:1.38;position:absolute}
+.orbit button,.hint{right:9%;bottom:11%;display:none;color:var(--accent)}
+.orbit button{padding:12px;background:#061524c9;z-index:2;border-radius:2px}
+.hint{pointer-events:none;text-shadow:0 1px 6px #000}
+.can-orbit:not(.has-orbit) .hint,.has-orbit button{display:block}
+.model-id{top:8.1%;left:16%;font:500 clamp(.73rem,.95vw,1.1rem) monospace;letter-spacing:.12em;pointer-events:none}
+.model-credit{right:11%;bottom:4.2%;color:#a7bed0}
+.scan{height:1px;position:absolute;width:78%;inset:13% 0 auto 11%;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#aae2ff9e,transparent);box-shadow:0 0 20px #acdfff}
+.has-orbit .scan{display:none}
+/* The score chart is typeset at full precision. */
+.comparison{color:var(--dark);background:#f2f0e9}
+.comparison .kicker,.comparison em,.comparison .folio-link{color:#925e24}
+.comparison .folio-link:hover{color:var(--dark)}
+.comparison p,.comparison p strong{color:#23374b}
+.evidence{border-block:2px solid #263a4d;padding-block:clamp(17px,3svh,44px);width:100%}
+.evidence figcaption,.study-figure>h3{display:flex;align-items:baseline;justify-content:space-between;font-weight:760;font-size:clamp(1.15rem,1.75vw,2.1rem);letter-spacing:-.045em}
+.evidence figcaption span,.study-figure small,.evidence small{font-size:clamp(.81rem,1.03vw,1.2rem);letter-spacing:.005em;line-height:1.4;color:#435566;font-weight:500}
+.evidence small{margin-top:1.6em;display:block}
+.legend{display:none}
+.pair{margin-top:1.15em;border-top:1px solid #7b879743;padding-top:1.05em;font-size:clamp(.93rem,1.2vw,1.32rem)}
+.pair h3{font-size:1.02em;font-weight:720;margin-bottom:.65em}
+.meter{display:grid;grid-template-columns:5em 1fr 2.5em;align-items:center;margin-top:.34em;gap:.45em;font-size:1em;font-variant-numeric:tabular-nums}
+.meter>div{height:.78em;background:#334d6413}
+.meter i{display:block;width:var(--length);height:100%;background:#aa6f28;transform-origin:left}
+.meter+.meter i{background:#304a63}
+.meter span{font-weight:550;letter-spacing:0;font-size:.88em}
+.meter b{font-size:1.05em;text-align:right}
+/* Conference & publication index */
+.congress{grid-template-columns:39% 59%;background:linear-gradient(125deg,#121c2c,#07121f);padding-right:0}
+.congress .congress-photo{position:relative;grid-column:2;grid-row:1}
+.congress-photo img{width:100%;height:auto;display:block;mask-image:linear-gradient(90deg,transparent,#000 11%)}
+.congress-photo .expand{top:6%;right:4%}
+.congress-copy{grid-area:1/1}
+.congress h2 em{display:block}
+.congress p{max-width:23em}
+.paper-index{background:linear-gradient(115deg,#162e46,#091827);grid-template-columns:37% 57%}
+.index-head p{max-width:17em}
+.papers-list{border-top:2px solid var(--accent)}
+.papers-list button{display:grid;grid-template-columns:9% 1fr auto;align-items:center;width:100%;padding:clamp(23px,4svh,66px) 0;border-bottom:1px solid var(--sep);text-align:left}
+.papers-list button>span:first-child{color:var(--accent);font-size:clamp(.9rem,1.18vw,1.37rem);font-variant-numeric:tabular-nums;align-self:start}
+.papers-list small{font-size:clamp(.88rem,1.1vw,1.4rem);display:block;color:var(--fog);font-weight:500;line-height:1.4}
+.papers-list strong{display:block;margin-top:.33em;font-size:clamp(1.3rem,2.2vw,3.26rem);font-weight:740;letter-spacing:-.045em;line-height:1.25}
+.papers-list b{color:var(--accent);font-size:clamp(1.5rem,2.4vw,3rem);font-weight:350}
+.papers-list button:hover,.papers-list button:focus-visible{color:var(--accent)}
+.papers-list button:hover b{translate:3px -3px}
+/* A detailed reading surface, isolated from the vertical story gestures. */
+#folio{padding:0;background:#f5f3ec;color:#102338;grid-template-rows:auto minmax(0,1fr);width:min(850px,96vw);max-width:none;height:min(94svh,1060px);max-height:100dvh;overflow:hidden;border:0}
+#folio[open]{display:grid}
+#folio::backdrop{background:#020c19ce;backdrop-filter:blur(7px)}
+.folio-mast{background:#14283e;color:#ecf1f7;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(20px,4vw,56px);font-size:.94rem;font-weight:600}
+.folio-mast button{min-height:38px}
+.folio-mast button span{font-size:1.5em;vertical-align:-1px;margin-left:3px}
+.folio-body{overflow:auto;padding:clamp(26px,5vw,60px);overscroll-behavior:contain;scrollbar-color:#718398 transparent;touch-action:pan-y pinch-zoom}
+.folio-body p{font-size:clamp(1rem,1.34vw,1.17rem);color:#314256;line-height:1.72}
+.folio-body h2{font-size:clamp(1.8rem,3.4vw,2.85rem);line-height:1.29;letter-spacing:-.055em;font-weight:790}
+.folio-body h2 em,.authors strong,.folio-body a{color:#915814}
+.folio-body h3{font-size:1.24rem;font-weight:710;letter-spacing:-.04em;margin:1.45em 0 .32em}
+.folio-body .authors{margin:1em 0 .16em;font-weight:540}
+.folio-body .pub,.folio-body .source-note,.folio-body small,.school-year header p{font-size:.92rem;color:#556579}
+.folio-body .summary{margin-top:1.38em}
+.folio-body .source-note{padding-top:1.1em;margin-top:1.4em;border-top:1px solid #3855723b}
+.folio-body a:hover{color:#102338}
+.folio-body .links:empty{display:none}
+.study-figure{margin:1.8em 0;padding:clamp(14px,2.8vw,30px);background:#e8e7de}
+.study-figure>h3{margin:0 0 .7em;gap:1em;font-size:1.1em}
+.study-figure .meter{grid-template-columns:5em 1fr 3.5em}
+.study-figure>.pair:last-of-type{margin-bottom:.8em}
+.study-count{display:flex;justify-content:space-around;gap:1em}
+.study-count>div{display:grid;text-align:center;gap:.4em;font-weight:650}
+.study-count b{font:400 clamp(2rem,5vw,3.7rem) Display;color:#8a561f}
+.angles{display:flex;justify-content:space-around;align-items:end;gap:1.25%;height:180px;margin-top:1em;background:repeating-linear-gradient(to top,#6b7a8726 0 1px,transparent 1px 20%) 0 50% / 100% calc(100% - 50px) no-repeat}
+.angles div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;text-align:center;font-variant-numeric:tabular-nums;font-size:.93rem}
+.angles i{height:calc((100% - 50px)*var(--scale));background:#36506a;width:64%;margin:0 auto}
+.angles b,.angles span{line-height:25px}
+.angles div:nth-child(4) i{background:#ac722b}
+.next-study{display:flex;gap:.6em;flex-wrap:wrap;margin-top:2em}
+.next-study button{padding:.78em .96em;font-size:.87rem;border:1px solid #62778e}
+.next-study button[aria-current],.next-study button:hover{background:var(--dark);color:var(--paper)}
+.school-year{margin-top:2.2em}
+.school-year header{display:flex;gap:1em;align-items:center;padding-bottom:1em;border-bottom:2px solid #1c3b55}
+.school-year header h3{margin:0 0 .15em;font-size:clamp(1.14em,2vw,1.54em)}
+.school-year header b{margin-left:auto;white-space:nowrap;color:#925b1e}
+.school-year header img{width:56px;height:70px;object-fit:cover}
+.school-year ol{padding:0;margin:0;list-style:none}
+.school-year li{display:grid;grid-template-columns:6.4em 1fr;border-bottom:1px solid #28415826;padding:.8em .1em;align-items:baseline;gap:.5em;line-height:1.5}
+.school-year time{color:#566b7f;font-variant-numeric:tabular-nums;font-size:.91em}
+.school-year strong{font-weight:600}
+.school-year small{display:inline-block;font-size:.8em;color:#84531d;margin-left:.6em}
+.school-year li:last-child strong,.school-year strong:has(small){color:#87521a}
+@media(prefers-reduced-motion:no-preference){
+  .intro:not(.flow) .seoul.arrived img+img{animation:family-take 2s 3.4s both}
+  .in-frame:is(.ct,.comparison,.paper-index,.bio,.congress)>:is(.bio-copy,.ct-copy,.result-copy,.congress-copy,.index-head){animation:print .62s ease both}
+  .in-frame .scan{animation:scan 3.3s ease-in-out both}
+  .in-frame .meter i,.study-figure .meter i{animation:draw .96s cubic-bezier(.16,.68,.23,1) both}
+  .in-frame .papers-list button{animation:print .6s ease both}
+  .in-frame .papers-list button:nth-child(2){animation-delay:.1s}
+  .in-frame .papers-list button:nth-child(3){animation-delay:.2s}
+  .in-frame .papers-list button:nth-child(4){animation-delay:.3s}
+}
+@keyframes print{from{opacity:0;transform:translateY(20px)}}
+@keyframes scan{0%{top:13%}10%,80%{opacity:1}100%{top:87%;opacity:0}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes family-take{from{opacity:0}to{opacity:1}}
+
+.intro.flow .identity{min-height:calc(var(--stage) - var(--strip));display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(90deg,#101e30fa 20%,#101e3090),url(assets/oh/young.webp) center 45% / cover}
+.intro.flow .seoul{display:none}
+.bio-copy,.ct-copy,.result-copy,.congress-copy,.index-head,.papers-list{min-width:0}
+.positions dd,.papers-list button,.study-figure h3,.school-year li{overflow-wrap:anywhere}
+#folio{color-scheme:light}
+.folio-body{padding-bottom:calc(clamp(26px,5vw,60px) + var(--foot))}
+@media (max-width:820px),(max-aspect-ratio:4/5){
+  .identity h2{font-size:clamp(2.05rem,9.6vw,4.1rem);line-height:1.12}
+  .identity .kicker{font-size:clamp(.74rem,2.4vw,1.1rem);margin-bottom:.92em}
+  .identity p{margin-top:.85em;line-height:1.6;max-width:32em}
+  .identity{bottom:calc(var(--strip) + 4.7svh)}
+  .photo .seoul img{object-position:51% 40%}
+  .photo .seoul img+img{object-position:50% 42%}
+  .photo .seoul{height:78%}
+  .folio-page{grid-template-columns:minmax(0,1fr);padding-block:3.1svh 4svh;align-content:center;gap:clamp(20px,3.65svh,48px)}
+  .folio-page h2{font-size:clamp(2rem,9.1vw,4.3rem);line-height:1.14}
+  .folio-page .kicker{font-size:clamp(.74rem,2.3vw,1.04rem);margin-bottom:1.05em;letter-spacing:.124em}
+  .folio-page p{margin-top:.92em;line-height:1.6;max-width:32em}
+  .folio-link{margin-top:1.05em;font-size:clamp(.92rem,2.3vw,1.2rem)}
+  .bio{background:radial-gradient(ellipse at 50% 19%,#223f58,transparent 45%),#0b1a2a;gap:.8em;padding-block:1svh 2svh}
+  .bio-art,.instrument{position:relative;inset:auto;width:calc(100% + var(--pad) * 2);margin-inline:calc(-1 * var(--pad))}
+  .bio-art{height:min(34svh,83vw);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 80%,transparent);overflow:hidden}
+  .aperture{width:min(41svh,92vw);top:5%}
+  .headshot{width:min(24.8svh,61vw);top:1%}
+  .bio-art .autograph{width:min(36%,22svh);right:4%;bottom:12%}
+  .bio .hospital{font-size:clamp(.97rem,2.68vw,1.38rem);line-height:1.46;margin-top:.7em}
+  .bio .positions{margin:1.9svh 0 .36em}
+  .positions>div{font-size:clamp(.91rem,2.35vw,1.22rem);line-height:1.45;padding:1.07svh 0;grid-template-columns:27% 1fr}
+  .ct{background:radial-gradient(ellipse 72% 43% at 48% 20%,#1a3953,#081728 90%);padding-top:1.5svh;gap:1.85svh}
+  .instrument{height:min(41svh,93vw)}
+  .orbit{width:min(37.5svh,85vw)}
+  .model-id{top:7%;left:var(--pad);font-size:.73rem}
+  .instrument:after{inset:17% var(--pad) 11%}
+  .model-credit,.hint,.orbit button{font-size:clamp(.74rem,2.1vw,1.08rem)}
+  .model-credit{bottom:0;right:var(--pad);padding-block:4px}
+  .hint,.orbit button{bottom:14%;right:0}
+  .ct-copy p+p{margin-top:.64em}
+  .evidence{padding-block:2svh}
+  .evidence small{margin-top:1.35em;font-size:clamp(.77rem,2vw,1.03rem)}
+  .evidence figcaption{font-size:clamp(1.1rem,3.5vw,1.76rem)}
+  .pair{font-size:clamp(.92rem,2.48vw,1.24rem);padding-top:.78em;margin-top:.78em}
+  .pair h3{margin-bottom:.45em}
+  .meter{margin-top:.22em}
+  .congress{padding-right:var(--pad);padding-top:0;gap:4.7svh;align-content:center;grid-template-rows:auto auto}
+  .congress .congress-photo{grid-area:1/1;align-self:stretch;margin-inline:calc(-1 * var(--pad));background:#0a1423;display:flex;align-items:center}
+  .congress-photo img{mask-image:linear-gradient(transparent,#000 12%,#000 90%,transparent);object-fit:contain;height:auto;position:relative}
+  .congress-photo .expand{top:auto;bottom:-22px;right:var(--pad)}
+  .congress-copy{grid-area:2/1;padding-top:1svh;padding-bottom:0}
+  .paper-index{gap:4svh}
+  .papers-list button{padding:clamp(15px,3.2svh,42px) 0;grid-template-columns:10% minmax(0,1fr) auto}
+  .papers-list small{font-size:clamp(.8rem,2.15vw,1.13rem)}
+  .papers-list strong{font-size:clamp(1.08rem,4.92vw,2.45rem)}
+  .papers-list b{padding-left:.1em;font-size:1.32em}
+  #folio{width:100%;height:100dvh;margin:auto}
+  .folio-body{padding:clamp(24px,6vw,48px) var(--pad) max(36px,var(--foot))}
+  .folio-mast{padding:calc(10px + var(--top)) var(--pad) 10px;font-size:.88rem}
+  .folio-body h2{font-size:clamp(1.53rem,6.5vw,2.5rem)}
+  .folio-body h3{font-size:1.1rem}
+  .folio-body .pub,.folio-body .source-note,.folio-body small,.school-year header p{font-size:.86rem}
+  .school-year header{gap:.77em}
+  .school-year header img{width:48px;height:62px}
+  .school-year header h3{font-size:1.04rem}
+  .school-year li{font-size:.95rem;grid-template-columns:5.85em 1fr}
+  .study-figure{margin:1.5em 0}
+  .study-figure h3{font-size:1rem}
+  .study-figure h3 small{white-space:nowrap}
+  .study-figure .pair{font-size:.88rem}
+  .study-figure .pair h3{font-size:1.01em}
+  .study-count{gap:.5em;font-size:.9rem}
+}
+@media(max-width:820px) and (max-height:770px){
+  .identity p,.folio-page p{font-size:.97rem;line-height:1.5}
+  .identity p{margin-top:.68em}
+  .folio-page .kicker,.identity .kicker{margin-bottom:.73em}
+  .folio-link{margin-top:.6em;min-height:39px}
+  .folio-page h2,.identity h2{font-size:clamp(1.75rem,8.8vw,2.3rem)}
+  .bio-art{height:min(30svh,70vw)}
+  .bio-art .headshot{width:min(21.9svh,55vw)}
+  .positions>div{padding:.84svh 0}
+  .instrument{height:min(37svh,85vw)}
+  .orbit{width:min(33.9svh,78vw)}
+  .comparison{gap:2.5svh}
+  .evidence .pair{margin-top:.59em;padding-top:.59em}
+  .papers-list button{padding-block:2.8svh}
+}
+@media(max-width:359px) {
+  .bio .positions>div{font-size:.844rem}
+  .folio-page .kicker{font-size:.68rem}
+  .study-figure{padding:11px}
+  .study-count,.school-year li{font-size:.84rem}
+  .papers-list small{font-size:.735rem}
+}
+@media(max-height:625px) and (orientation:landscape) and (min-width:600px){
+  .folio-page{padding-block:22px;grid-template-columns:46% 49%;gap:5%}
+  .folio-page .kicker{font-size:.72rem;letter-spacing:.075em;gap:9px;margin-bottom:.8em}
+  .folio-page h2,.identity h2{font-size:clamp(1.65rem,3.5vw,2.75rem)}
+  .folio-page p,.identity p{font-size:.95rem;line-height:1.43;margin-top:.65em}
+  .bio{grid-template-columns:55% 42%;gap:3%}
+  .bio-art,.instrument{position:absolute;inset:0 0 0 auto;width:49%;margin:0;height:auto}
+  .bio-art{width:40%;right:4%}
+  .aperture{width:min(79svh,90%);top:auto}
+  .bio-art .headshot{top:6%;width:min(56svh,85%)}
+  .bio-art .autograph{bottom:10%;width:38%}
+  .bio .positions>div{font-size:.87rem;padding:5px 0}
+  .bio .hospital{font-size:.91rem}
+  .orbit{width:min(75svh,90%)}
+  .instrument:after{left:4%}
+  .model-id{left:8%;font-size:.68rem}
+  .model-credit{font-size:.72rem;bottom:4%}
+  .congress{grid-template-rows:auto;padding-right:0}
+  .congress .congress-photo{grid-area:1/2;margin:0}
+  .congress-photo .expand{top:0;bottom:auto}
+  .congress-photo img{height:auto;min-height:0;position:relative}
+  .congress-copy{grid-area:1/1;padding-bottom:0}
+  .evidence .pair{font-size:.86rem;padding-top:.35em;margin-top:.45em}
+  .evidence{padding-block:.5em}
+  .evidence small{font-size:.73rem;margin-top:.76em}
+  .papers-list button{padding:10px 0}
+  .paper-index{grid-template-columns:38% 57%}
+  .papers-list small{font-size:.77rem}
+  .papers-list strong{font-size:1.1rem}
+  .folio-link{margin-top:.35em}
+  .intro.flow .identity{padding-block:24px}
+}
+/* Ease the hard edges of the original ID photo at the shoulders only. */
+.headshot img{mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+.identity .folio-link{gap:.84em}
+.model-id{display:block;padding:.28em .45em;color:#ecf3f9;background:#0a1b2d9e}
+.congress-photo .expand{right:3%}
+@media(max-width:820px),(max-aspect-ratio:4/5){
+  .congress-photo .expand{right:var(--pad);bottom:-32px}
+  .papers-list button{grid-template-columns:9% minmax(0,1fr) auto}
+}
+@media(max-width:820px) and (max-height:659px) and (orientation:portrait){
+  .folio-page{padding-block:12px;gap:12px}
+  .bio{padding-block:8px;gap:8px}
+  .bio-art{height:26svh}
+  .bio-art .headshot{width:19svh}
+  .bio .hospital,.folio-page p{font-size:.935rem;line-height:1.42;margin-top:.6em}
+  .bio .positions{margin:.5em 0 0}
+  .positions>div{line-height:1.36;padding:.3em 0}
+  .bio .source-link{font-size:.82rem}
+  .ct .instrument{height:33svh}
+  .ct .orbit{width:30svh}
+  .folio-page .kicker{margin-bottom:.6em}
+  .folio-page .folio-link{margin-top:.33em}
+  .evidence .pair{font-size:.83rem;margin-top:.38em;padding-top:.38em}
+  .evidence .pair h3{margin-bottom:.3em}
+  .evidence small{margin-top:.7em;font-size:.73rem}
+  .evidence{padding-block:.65em}
+  .congress{gap:36px}
+  .papers-list button{padding:2.2svh 0}
+}
+@media(max-height:625px) and (min-width:600px) and (orientation:landscape){
+  .bio{padding-block:12px}
+  .bio .positions{margin:9px 0 0}
+  .bio .positions>div{padding:3px 0;line-height:1.42}
+  .bio .hospital{margin-top:.45em}
+  .bio .source-link{font-size:.79rem;min-height:31px}
+  .bio-art .headshot{top:50%;transform:translateY(-50%);width:min(65svh,84%)}
+  .congress-photo .expand{bottom:auto;right:4%}
+}
+@media(min-width:821px) and (min-aspect-ratio:4/5) and (min-height:626px){
+  .headshot{top:50%;transform:translateY(-50%)}
+  .bio-art .autograph{width:min(38%,30svh);bottom:13%}
+}
+@media(max-width:375px) and (max-height:600px) and (orientation:portrait){
+  .comparison{padding-block:9px;gap:8px}
+  .comparison .kicker{margin-bottom:.4em}
+  .comparison .evidence small{margin-top:.42em}
+  .comparison .folio-link{min-height:33px}
+  .comparison .evidence{padding-block:.48em}
+  .comparison .evidence figcaption span{font-size:.75rem}
+}
+@media(max-width:500px) and (min-height:626px) and (max-height:720px){
+  .intro:not(.flow) .photo .seoul{mask-image:linear-gradient(0deg,transparent 18%,#000 52%)}
+}
+@media(max-height:425px) and (min-width:600px) and (orientation:landscape){
+  .bio{padding-block:8px}
+  .bio .kicker{margin-bottom:.48em}
+  .bio .positions>div{padding-block:2px}
+  .bio .positions{margin-top:.45em}
+  .bio .source-link{font-size:.8rem}
+  .bio .autograph{bottom:10%;right:5%;width:40%}
+}

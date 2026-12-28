@@ -1,0 +1,10 @@
+오른손 손목의 뼈 구조를 설명하기 위한 해부 모형. 임상 영상 및 연구 자료와 무관함.
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
+BodyParts3D version 4.0. Source https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+Terms https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+License https://creativecommons.org/licenses/by/4.0/
+Changes: selected 29 right upper-limb bones, applied surface subdivision, procedural materials, lighting and projection using Blender Cycles. No simulated injuries.
+WebGL version uses simplified meshes for interactive rotation.
+
+오민석 프로필 사진 · 서울대학교병원 영상의학과 보라매병원 구성원 소개
+https://snurad.snu.ac.kr/main/index.php?m_cd=10&ssk_id=3

@@ -84,7 +84,8 @@ function measureStops(){
     add(key,top);
     // Leave some overlapping text when a page doesn't fit (e.g. large type).
     const overflow=height-visible;
-    if(overflow<=Math.min(48,visible*.09))return;
+    const tolerance = document.getElementById(key)?.classList.contains('folio-page') ? 12 : 48;
+    if(overflow<=Math.min(tolerance,visible*.09))return;
     const steps=Math.ceil(overflow/(visible*.8));
     for(let i=1;i<=steps;i++)add(key+'-'+i,top+overflow*i/steps);
   }
@@ -174,7 +175,7 @@ function touchStart(event){
   }
   const finger=event.touches[0];
   const origin=destination || nearestStop();
-  swipe={x:finger.clientX,y:finger.clientY,origin,turned:false};
+  swipe={x:finger.clientX,y:finger.clientY,origin,turned:false,orbit:event.target.matches('canvas[data-wrist]')};
 }
 function turnPage(origin,direction){
   const index=stops.findIndex(s=>s.key===origin.key);
@@ -190,6 +191,7 @@ function followFinger(event,finger){
   if(!swipe.turned){
     const dy=swipe.y-finger.clientY;
     const dx=swipe.x-finger.clientX;
+    if(swipe.orbit && Math.abs(dx)>8 && Math.abs(dx)>Math.abs(dy)){swipe=null;return}
     const threshold=Math.max(24,Math.min(40,innerHeight*.045));
     if(Math.abs(dy)<threshold || Math.abs(dy)<=Math.abs(dx))return;
     // A single commit on crossing the threshold, even while the finger is
@@ -269,13 +271,14 @@ function resize(){
     }
   }
   for(const r of reels){
-    const twoRows=mobile && ['archive','profits','ai'].includes(r.el.id);
+    const twoRows=mobile && ['archive','partners','profits','ai'].includes(r.el.id);
     const reserve=twoRows ? Math.min(190,innerWidth*.50) : 0;
     const tooTall=r.stage.clientHeight>0 &&
       r.scripts.some(el=>el.offsetHeight+reserve>r.stage.clientHeight);
     r.pinned=!motion.matches && !tooTall;
     r.el.classList.toggle('pinned',r.pinned);
     if(!r.pinned){
+      r.takes.forEach(t=>t.inert=false);
       r.photos.forEach(p=>p.removeAttribute('style'));
     }
   }
@@ -288,10 +291,10 @@ function resize(){
     r.run=Math.max(1,r.el.offsetHeight-r.stage.offsetHeight);
     points[r.el.id]=r.top;
   }
-  anchors.slice(1).forEach(link=>{
-    const section=$(link.hash);
+  $$('main > section:not(.intro)').forEach(section=>{
     points[section.id]=section.offsetTop-head;
   });
+  points.family=points.profile;
   for(const spread of spreads){
     spread.top=spread.el.offsetTop-head;
     spread.height=spread.el.offsetHeight;
@@ -325,6 +328,7 @@ const coverLines=$$('.coverCopy > *'), roles=$$('.identity h2 span');
 
 function coverMotion(y){
   const p=clamp(y/(points.profile/.91));
+  seoul.classList.toggle('arrived',p>.63);
   const exit=mix(0,.51,p),arrival=mix(.31,.64,p);
   photo.style.transform='translate3d('+(mobile?0:2*p)+'%,0,0) scale('+(1+curve(p)*.235)+')';
   const transition=mix(.09,.67,p);
@@ -395,10 +399,11 @@ function develop(reel,y){
     const remote=distance > .92 || distance < -1.1;
     if(take.hidden!==remote)take.hidden=remote;
     take.classList.toggle('active',i===active);
+    if(take.inert !== (i!==active))take.inert=i!==active;
     const fill=i===0 ? (distance+.2)/.7 : i===steps ? (distance+.5)/.7 : distance+.5;
     reel.markers[i].style.setProperty('--fill',String(clamp(fill)));
     if(take.hidden)continue;
-    const documentSlide=reel.el.id==='profits'||reel.el.id==='archive';
+    const documentSlide=reel.el.id==='profits'||reel.el.classList.contains('records');
     const fade=documentSlide ? (distance >= -.5 ? 1 : 0) : mix(-.86,-.14,distance);
     const drift=1-mix(-.98,.86,distance);
     const scale=reel.el.id==='profits' ? .014 : reel.el.id==='family' ? .105 : .060;
@@ -423,7 +428,7 @@ function paint(){
     for(const reel of reels){
       if(reel.pinned && y>reel.top-screenH*1.5 && y<reel.top+reel.run+screenH*1.5)develop(reel,y);
     }
-    if(!staticCover && y<points.family+screenH*.25)coverMotion(y);
+    if(!staticCover && y<points.baseball+screenH*.25)coverMotion(y);
     for(const s of features)if(!s.flow && y>s.top-screenH*1.16&&y<s.top+s.height+screenH*.15)featureMotion(s,y);
     for(const s of spreads)if(y>s.top-screenH*1.16&&y<s.top+s.height+screenH*.15)spreadMotion(s,y);
   }
