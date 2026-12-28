@@ -7,7 +7,7 @@
   const source = m => link(m.sourceKeys[0],m.credit)
   const org=out('https://www.kei.re.kr/','한국환경연구원')
   const note = m => {
-    if(m.id==='P07')return '<p>'+m.detail+'</p><div class="references">'+source(m)+out(m.licenseUrl,m.rights)+'<span>사진 원본 유지</span></div>'
+    if(m.id==='P07')return '<p>'+m.detail+'</p><div class="references">'+source(m)+out(m.licenseUrl,m.rights)+'<span>이 화면에는 원본을 실었다. 표지에서는 사진 배경을 분리하고 색조를 조정해 에너지 시설을 그린 AI 삽화와 겹쳤다.</span></div>'
     const info=m.author?m.author+' 작성 · ':''
     const extras=m.sourceKeys.slice(1).map(k=>link(k,({keiBio:'자료집 58쪽',keiForumVideo:'녹화 영상'})[k]||'붙임 (HWP)')).join('')
     return '<p>'+m.date+' · '+esc(m.detail)+'</p><p>'+org+' · '+info+'「'+esc(m.work)+'」 · 원본 유지</p><div class="references">'+link(m.sourceKeys[0],'원문')+extras+out(m.licenseUrl,'공공누리 제4유형 · 출처표시, 상업적 이용금지, 변경금지')+'</div>'
@@ -28,9 +28,9 @@
   const photoFigure = (id, caption, by) => {
     const m=photos[id]
     return '<figure class="plate-story">'+anchor(m,img(m))+'<figcaption><strong>'+esc(caption)+'</strong>'+
-      link(m.sourceKeys[0],by || '한국환경연구원')+' · '+out(m.licenseUrl,m.rights)+'</figcaption></figure>'
+      link(id==='K05'?'keiBio':m.sourceKeys[0],by || '한국환경연구원')+' · '+out(m.licenseUrl,m.rights)+'</figcaption></figure>'
   }
-  $('#portraits').innerHTML=photoFigure('P07','2013년 공동논문에 실린 오세천 교수','© 한국자원리싸이클링학회 · 35쪽')
+  $('#portraits').innerHTML=photoFigure('K05','2022년 국회 수리권 포럼 자료집의 오세천 교수','한국환경연구원 · 자료집 58쪽')
   const captions = {
     K07:'2020년 10월 · 여의도 순환경제 포럼',
     K06:'2022년 8월 · KEI 환경포럼에서 발언하는 오세천 교수',

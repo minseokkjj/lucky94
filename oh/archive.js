@@ -1,6 +1,6 @@
 (() => {
   'use strict'
-  const { $, $$, esc, icon, link, figureInfo, play } = window.UI
+  const { $, $$, esc, icon, link, out, figureInfo, play } = window.UI
   const { entries, sources, media, photos, asOf } = window.ARCHIVE
   const records = new Map(entries.map(r => [r.id, r]))
   const assets = Object.values(media)
@@ -11,11 +11,18 @@
 
   const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[\s·.\-–,]+/g, '')
   const matches = (text, query) => query.trim().split(/\s+/).every(word => text.includes(normalize(word)))
+  function sourceText(key) {
+    const [name, url] = sources[key]
+    // Some publishers encode parentheses and colons in DOIs.
+    if (!url.includes('10.')) return [name]
+    try { return [name, url, decodeURIComponent(url)] }
+    catch { return [name, url] }
+  }
   const index = entries.map(r => {
     const [, from, to] = /^(\d{4})(?:–(\d{4}))?/.exec(r.date)
     const materials = assets.filter(m => m.recordIds.includes(r.id))
     const text = normalize([r.id, r.date, r.title, r.detail, r.original, r.note, r.category, r.kind,
-      ...r.sourceKeys.map(k => sources[k][0]), ...materials.flatMap(m => [m.doi,m.title,m.notes]), ...Object.values(photos).filter(m=>m.recordIds.includes(r.id)).map(m=>m.title)].join(' '))
+      ...r.sourceKeys.flatMap(sourceText), ...materials.flatMap(m => [m.doi,m.title,m.notes]), ...Object.values(photos).filter(m=>m.recordIds.includes(r.id)).map(m=>m.title)].join(' '))
     return { r, from, to: to || from, text }
   })
   const categoryButtons = $('#categories')
@@ -81,6 +88,77 @@
   }
   expand.setAttribute('aria-controls', 'results')
   render()
+
+  // The bibliography and chronology share one set of records, with independent filters.
+  function initLibrary() {
+    const papers = index.filter(({r}) => r.category === '연구')
+    const figures = assets.filter(m => m.type === 'figure')
+    const figureNumber = m => m.figure || m.credit.match(/Fig\. (\d+)/)?.[1] || m.id
+    const input = $('#paperQ'), years = $('#paperYear'), order = $('#paperOrder')
+    const kinds = $('#paperKinds'), list = $('#paperList')
+    const group = r => ['학술지 논문', '학술대회'].includes(r.kind) ? r.kind : '기타 연구'
+    let selected = '전체'
+
+    $('#plateCount').textContent = '도판 ' + figures.length + '점'
+    $('#paperFigures').innerHTML = figures.map(m =>
+      '<figure><a href="#' + m.id + '" aria-label="' + esc(m.title) + ' 확대 및 출처">' +
+      '<img loading="lazy" width="' + m.width + '" height="' + m.height + '" src="' + m.file + '" alt="' + esc(m.title) + '">' +
+      '<strong>' + esc(m.title) + '</strong></a><figcaption>' +
+      out(m.referenceUrl || m.doi, m.date.slice(0,4) + ' · Fig. ' + figureNumber(m)) + ' &nbsp; ' +
+      out(m.licenseUrl, m.usage) + '</figcaption></figure>').join('')
+
+    for (const y of [...new Set(papers.map(p => p.from))].sort().reverse()) {
+      years.add(new Option(y + '년', y))
+    }
+    const groups = ['전체','학술지 논문','학술대회','기타 연구']
+    kinds.innerHTML = groups.map(label => {
+      const size = papers.filter(({r}) => label === '전체' || group(r) === label).length
+      return '<button type="button" data-kind="' + label + '">' + label + '<span>' + size + '</span></button>'
+    }).join('')
+
+    function paperRow({r}) {
+      const source = r.sourceKeys[0]
+      const images = figures.filter(m => m.recordIds.includes(r.id))
+      return '<article class="paper-entry"><a href="#' + r.id + '" class="paper-info">' +
+        '<span class="paper-date">' + esc(r.date) + '</span><span class="paper-kind">' + esc(r.kind) + '</span>' +
+        '<span class="paper-title"><strong>' + esc(r.title) + '</strong>' +
+        (r.original ? '<small>' + esc(r.original) + '</small>' : '') + '</span>' + icon('plus') + '</a>' +
+        '<div class="paper-ref">' + link(source) +
+        images.map(m => '<a href="#' + m.id + '" aria-label="' + esc(m.title) + '">그림 ' + figureNumber(m) + '</a>').join('') +
+        '</div></article>'
+    }
+
+    function show() {
+      const visible = papers.filter(({r, from, text}) =>
+        (selected === '전체' || group(r) === selected) &&
+        (!years.value || from === years.value) && matches(text, input.value))
+      if (order.value === 'desc') visible.reverse()
+      for (const button of kinds.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.kind === selected))
+      }
+      $('#paperCount').textContent = visible.length + '건'
+      list.innerHTML = visible.length ? visible.map(paperRow).join('') :
+        '<p class="library-empty">조건에 맞는 연구가 없습니다. <button class="line" type="button">검색 조건 초기화</button></p>'
+      const clear = list.querySelector('button')
+      if (clear) clear.onclick = () => { clearFilters(); input.focus({preventScroll:true}) }
+    }
+    function clearFilters() {
+      selected = '전체'
+      input.value = years.value = ''
+      order.value = 'desc'
+      show()
+    }
+    kinds.onclick = e => {
+      const button = e.target.closest('button')
+      if (!button) return
+      selected = button.dataset.kind
+      show()
+    }
+    input.oninput = years.onchange = order.onchange = show
+    $('#paperReset').onclick = clearFilters
+    show()
+  }
+  initLibrary()
 
   // Group repeated source names by the records they support. Search also covers raw URLs.
   function showSources() {
@@ -187,7 +265,7 @@
     } else {
       // Direct links have no in-page history entry to return to.
       const id = location.hash.slice(1)
-      const place = {reactorSource:'research',K05:'home',P07:'start',K06:'voice',K07:'voice',K08:'voice',K01:'recording'}
+      const place = {reactorSource:'research',K05:'start',P07:'home',K06:'voice',K07:'voice',K08:'voice',K01:'recording'}
       const target = '#' + (place[id] || (photos[id] ? 'photos' : dialog.classList.contains('figure-dialog') ? 'research' : 'archive'))
       reveal(target.slice(1))
       history.replaceState(null, '', target)
@@ -218,7 +296,7 @@
     $('#readIndex').scrollIntoView({block:'center'})
   }
   function reveal(id) {
-    if (id==='archive' || id==='papers') $('#archive').hidden=false
+    if (id==='archive') $('#archive').hidden=false
     const el=document.getElementById(id)
     if(el?.matches('details'))el.open=true
     if(id==='recording') $('#talks-book').open=true
@@ -232,10 +310,6 @@
         if (location.hash === sourceHash) return
       }
       reveal(id)
-      if (id === 'papers') {
-        reset('학술지 논문')
-        $('#archive').scrollIntoView()
-      }
     }
   }
   document.addEventListener('click', event => {
@@ -251,9 +325,6 @@
       openOverlay(id)
     } else if (id === 'archive') {
       if (!control.classList.contains('return')) reset()
-    } else if (id === 'papers' && location.hash === '#papers') {
-      event.preventDefault()
-      route()
     } else if (control.hasAttribute('data-search') || control.hasAttribute('data-clear')) {
       reset()
       reveal('archive')

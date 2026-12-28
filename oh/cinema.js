@@ -93,8 +93,7 @@
    })
    const reel=$('#photos').getBoundingClientRect()
    const active=reel.top<h*.51&&reel.bottom>h*.51?'photos':sections[current].id
-   const menuItem=active==='archive' && location.hash==='#papers' ? 'papers' :
-     ({start:'profile',voice:'recording',research:'papers'})[active]||active
+   const menuItem=({start:'profile',voice:'recording',research:'papers'})[active]||active
    nav.forEach(a=>a.classList.toggle('current',a.hash==='#'+menuItem))
    const wave=$('#acoustic'), r=wave.getBoundingClientRect()
    if(!reduced.matches&&r.top<h&&r.bottom>0)wave.style.clipPath='inset(0 '+(100-clamp((h-r.top)/(h*.44))*100)+'% 0 0)'
@@ -128,7 +127,7 @@
  document.fonts.ready.then(()=>{
   layout()
   // Resolve a direct chapter entry once local font metrics are available.
-  const target=location.hash==='#papers'?$('#archive'):document.getElementById(location.hash.slice(1))
-  if(target&&!$('#overlay').open&&(scrollY<10||location.hash==='#papers'))target.scrollIntoView()
+  const target=document.getElementById(location.hash.slice(1))
+  if(target&&!$('#overlay').open&&scrollY<10)target.scrollIntoView()
  })
 })()
