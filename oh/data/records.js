@@ -805,6 +805,18 @@ window.ARCHIVE = {
       "note": "세명대학교 학과 소식은 이튿날인 9월 23일 게시됐다."
     },
     {
+      "id": "N05",
+      "date": "2020.10.29",
+      "category": "학회·정책",
+      "kind": "행사 프로그램",
+      "title": "녹색전환을 위한 순환경제 포럼의 주제발표와 패널토의",
+      "detail": "여의도 글래드호텔에서 열린 포럼의 두 순서에 공주대 오세천 교수가 좌장으로 기재됐다. 산업계의 재제조와 소비자 실천을 함께 다룬 자리였다.",
+      "note": "기관의 프로그램과 행사 사진을 근거로 했다.",
+      "sourceKeys": [
+        "kei20"
+      ]
+    },
+    {
       "id": "X02",
       "date": "2020.11.12",
       "category": "강연·기고",
@@ -1000,7 +1012,9 @@ window.ARCHIVE = {
       "detail": "제품을 설계할 때부터 수리와 재사용을 고려하는 방안을 다룬 정책세미나에서 토론했다. 국회도서관 행사 기록에 국립공주대학교 환경공학과 교수로 등재됐다.",
       "original": "",
       "sourceKeys": [
-        "repair22"
+        "repair22",
+        "keiRepair",
+        "keiBio"
       ],
       "kind": "학회·정책"
     },
@@ -1011,10 +1025,23 @@ window.ARCHIVE = {
       "kind": "행사 안내",
       "title": "KEI 환경포럼 자원순환 세션 토론자로 공지",
       "detail": "한국환경연구원의 포럼 프로그램에 공주대 오세천 교수가 자원순환 세션 토론자로 기재됐다. 8월 31일 서울 포스트타워에서 열릴 예정이던 행사다.",
-      "note": "안내문 게시일 기준. 실제 참석 여부는 확인되지 않았다.",
+      "note": "8월 24일은 안내문 게시일이다. 8월 31일 실제 토론 내용은 한국환경연구원의 행사 결과에서 확인했다.",
       "sourceKeys": [
         "forum22KO",
         "forum22program"
+      ]
+    },
+    {
+      "id": "N06",
+      "date": "2022.08.31",
+      "category": "학회·정책",
+      "kind": "패널 토론",
+      "title": "KEI 환경포럼에서 분리배출과 열분해의 기준을 논하다",
+      "detail": "오세천 교수는 한국환경연구원 환경포럼 제2세션에 토론자로 참여했다. 시민이 감당할 수 있는 분리배출의 범위, 열분해 재활용 기술의 기준, 대기업과 중소기업의 상생을 함께 검토해야 한다고 강조했다.",
+      "note": "행사일 기준. 8월 24일 행사 안내와 구분했다.",
+      "sourceKeys": [
+        "keiForum",
+        "keiForumVideo"
       ]
     },
     {
@@ -1898,6 +1925,26 @@ window.ARCHIVE = {
     "forum22program": [
       "한국환경연구원 · 환경포럼 프로그램 (HWP)",
       "https://www.kei.re.kr/boardDownload.es?bid=0009&list_no=58056&seq=1"
+    ],
+    "kei20": [
+      "한국환경연구원 · 녹색전환을 위한 순환경제 포럼 일정과 행사사진",
+      "https://www.kei.re.kr/board.es?mid=a10302000000&bid=0034&act=view&list_no=57244&nPage=1"
+    ],
+    "keiRepair": [
+      "한국환경연구원 · 지속가능 제품 설계와 소비자 수리권 보장 포럼 행사결과",
+      "https://www.kei.re.kr/board.es?mid=a10302000000&bid=0034&act=view&list_no=57956&nPage=1#view6"
+    ],
+    "keiBio": [
+      "한국환경연구원 · 소비자 수리권 보장 포럼 자료집 58쪽 (PDF 76쪽)",
+      "https://www.kei.re.kr/boardDownload.es?bid=0034&list_no=57956&seq=1#page=76"
+    ],
+    "keiForum": [
+      "한국환경연구원 · 환경포럼 자원순환 세션 행사결과와 사진",
+      "https://www.kei.re.kr/board.es?mid=a10302000000&bid=0034&act=view&list_no=58044&nPage=1#view6"
+    ],
+    "keiForumVideo": [
+      "한국환경연구원 · 2022 KEI 환경포럼 다시보기",
+      "https://www.youtube.com/watch?v=LmT47X6LqWc"
     ]
   },
   "media": {
@@ -2505,6 +2552,141 @@ window.ARCHIVE = {
       "credit": "한국환경연구원 · 환경포럼 안내",
       "author": "김태형",
       "work": "KEI 환경포럼 개최"
+    },
+    "K05": {
+      "id": "K05",
+      "date": "2022.07.22 자료집",
+      "title": "국회 포럼 자료집 속 오세천 교수",
+      "detail": "국립공주대 환경공학과 오세천 교수의 토론문에 실린 저자 사진. 자료집 인쇄 58쪽, PDF 76쪽. 촬영일은 표기되어 있지 않다.",
+      "recordIds": [
+        "R074"
+      ],
+      "sourceKeys": [
+        "keiRepair",
+        "keiBio"
+      ],
+      "width": 360,
+      "height": 419,
+      "credit": "한국환경연구원 · 자료집 58쪽",
+      "file": "assets/K05.png",
+      "rights": "공공누리 제4유형",
+      "licenseUrl": "https://www.kei.re.kr/menu.es?mid=a10704000000",
+      "work": "순환경제 시대, 지속가능 제품 설계와 소비자 수리권 보장 포럼 개최"
+    },
+    "K06": {
+      "id": "K06",
+      "date": "2022.08.31",
+      "title": "마이크를 든 오세천 교수",
+      "detail": "한국환경연구원 환경포럼 제2세션. 오세천 교수는 시민이 감당할 수 있는 분리배출의 범위와 열분해 재활용의 기준을 함께 짚었다.",
+      "recordIds": [
+        "N06"
+      ],
+      "sourceKeys": [
+        "keiForum",
+        "keiForumVideo"
+      ],
+      "width": 600,
+      "height": 299,
+      "credit": "한국환경연구원 · 행사 기록",
+      "file": "assets/K06.jpg",
+      "rights": "공공누리 제4유형",
+      "licenseUrl": "https://www.kei.re.kr/menu.es?mid=a10704000000",
+      "work": "KEI 환경포럼 · 정부 국정과제 이행을 위한 환경현안 진단과 방향 개최"
+    },
+    "K07": {
+      "id": "K07",
+      "date": "2020.10.29",
+      "title": "녹색전환을 위한 순환경제 포럼",
+      "detail": "여의도 글래드호텔에서 열린 포럼. 주제발표와 패널토의 두 순서에 오세천 교수가 좌장으로 기재돼 있다.",
+      "recordIds": [
+        "N05"
+      ],
+      "sourceKeys": [
+        "kei20"
+      ],
+      "width": 640,
+      "height": 426,
+      "credit": "한국환경연구원 · 행사 기록",
+      "file": "assets/K07.png",
+      "rights": "공공누리 제4유형",
+      "licenseUrl": "https://www.kei.re.kr/menu.es?mid=a10704000000",
+      "work": "녹색전환을 위한 순환경제 포럼"
+    },
+    "K08": {
+      "id": "K08",
+      "date": "2022.07.22",
+      "title": "소비자의 수리권을 논한 국회 포럼",
+      "detail": "국회의원회관 제3세미나실. 오세천 교수는 제품 설계와 소비자의 수리권을 주제로 한 패널토의에 참여했다.",
+      "recordIds": [
+        "R074"
+      ],
+      "sourceKeys": [
+        "keiRepair"
+      ],
+      "width": 567,
+      "height": 378,
+      "credit": "한국환경연구원 · 행사 기록",
+      "file": "assets/K08.jpg",
+      "rights": "공공누리 제4유형",
+      "licenseUrl": "https://www.kei.re.kr/menu.es?mid=a10704000000",
+      "work": "순환경제 시대, 지속가능 제품 설계와 소비자 수리권 보장 포럼 개최"
+    },
+    "K09": {
+      "id": "K09",
+      "date": "2022.08.31",
+      "title": "KEI 환경포럼 기념사진",
+      "detail": "배출권거래제, 실내 공기질, 폐플라스틱 재활용과 음식물쓰레기 처리 문제를 논의한 자리였다.",
+      "recordIds": [
+        "N06"
+      ],
+      "sourceKeys": [
+        "keiForum"
+      ],
+      "width": 600,
+      "height": 400,
+      "credit": "한국환경연구원 · 행사 기록",
+      "file": "assets/K09.jpg",
+      "rights": "공공누리 제4유형",
+      "licenseUrl": "https://www.kei.re.kr/menu.es?mid=a10704000000",
+      "work": "KEI 환경포럼 · 정부 국정과제 이행을 위한 환경현안 진단과 방향 개최"
+    },
+    "K10": {
+      "id": "K10",
+      "date": "2020.10.29",
+      "title": "순환경제 포럼을 함께한 사람들",
+      "detail": "국회시민정치포럼, 이용선 의원실, 한국환경정책·평가연구원과 국회미래연구원이 함께 연 포럼이다.",
+      "recordIds": [
+        "N05"
+      ],
+      "sourceKeys": [
+        "kei20"
+      ],
+      "width": 640,
+      "height": 426,
+      "credit": "한국환경연구원 · 행사 기록",
+      "file": "assets/K10.png",
+      "rights": "공공누리 제4유형",
+      "licenseUrl": "https://www.kei.re.kr/menu.es?mid=a10704000000",
+      "work": "녹색전환을 위한 순환경제 포럼"
+    },
+    "K11": {
+      "id": "K11",
+      "date": "2022.07.22",
+      "title": "수리권 포럼 참석자들",
+      "detail": "제품을 설계할 때부터 고쳐 쓸 가능성을 어떻게 반영할지, 소비자에게는 어떤 권리가 있을지 함께 논의했다.",
+      "recordIds": [
+        "R074"
+      ],
+      "sourceKeys": [
+        "keiRepair"
+      ],
+      "width": 567,
+      "height": 378,
+      "credit": "한국환경연구원 · 행사 기록",
+      "file": "assets/K11.jpg",
+      "rights": "공공누리 제4유형",
+      "licenseUrl": "https://www.kei.re.kr/menu.es?mid=a10704000000",
+      "work": "순환경제 시대, 지속가능 제품 설계와 소비자 수리권 보장 포럼 개최"
     }
   }
 };

@@ -21,7 +21,7 @@
  }
  const figureInfo=m=>'<div class="figureInfo"><p>'+authors[m.recordIds[0]]+' ('+m.date.slice(0,4)+') · '+esc(m.credit.split(' · ').slice(1).join(' · '))+' · 원도판 변경 없음</p><div class="references">'+(m.referenceUrl?out(m.referenceUrl,'원문 그림'):link(m.sourceKeys[0],'논문 원문'))+out(m.doi,m.doi.slice(16))+out(m.licenseUrl,m.usage)+'</div></div>'
  window.UI={$, $$, icon, esc, out, link, play, figureInfo}
- $('#caption').innerHTML='<a href="#reactorSource">수열탄화 반응기 · 개념도 출처 '+icon('plus')+'</a><i></i>'+link('speech22','나주 연단 사진 원문')
+ $('#caption').innerHTML=link('keiBio','한국환경연구원 · 2022년 포럼 자료집 58쪽')+'<i></i>'+out(window.ARCHIVE.photos.K05.licenseUrl,'공공누리 4유형')
  for(const el of $$('[data-links]'))el.innerHTML=el.dataset.links.split(',').map(k=>link(k)).join('')
  for(const el of $$('[data-key]')){
   el.href=sources[el.dataset.key][1]
@@ -48,7 +48,7 @@
   return '<path d="M'+(a*600)+' '+(44-h)+'v'+(h*2)+'"/>'
  }).join('')
  const sections=$$('main > section')
- $('#rail').innerHTML=sections.map((s,i)=>'<a href="#'+s.id+'" aria-label="'+['표지','주요 약력','학술 기록','연구 논문','강연과 토론','저술과 교육','전체 연보'][i]+'"><span>'+s.dataset.scene+'</span><i></i></a>').join('')
+ $('#rail').innerHTML=sections.map((s,i)=>'<a href="#'+s.id+'" aria-label="'+['표지','두 수조와 천안','신문에 실린 이름','커피박 연구','강연과 토론','스승의 시간','전체 연보'][i]+'"><span>'+s.dataset.scene+'</span><i></i></a>').join('')
 
  const studies=[
   ['하수슬러지','기체의 흐름으로 입자를 움직이다','기체가 아래에서 위로 흐르면 하수슬러지 입자는 어떻게 움직일까? 연구진은 실험실 규모의 유동층에서 슬러지를 열처리해 고체연료의 성질을 개선하는 방법을 살폈다.',['F01']],

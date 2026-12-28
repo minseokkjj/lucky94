@@ -26,7 +26,7 @@
   }
 
   const references = keys => '<div class="references">' + keys.map(k => link(k)).join('') + '</div>'
-  const metadata = r => [r.date, r.category, r.kind !== r.category && r.kind, r.id.startsWith('X') && '보충 기록', r.id.startsWith('N') && '추가 확인']
+  const metadata = r => [r.date, r.category, r.kind !== r.category && r.kind]
     .filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ')
   const description = r => (r.original ? '<p class="original">' + esc(r.original) + '</p>' : '') +
     '<p>' + esc(r.detail) + '</p>' + (r.note ? '<p class="annotation">' + esc(r.note) + '</p>' : '') +
@@ -165,7 +165,7 @@
     }
     dialog.classList.toggle('figure-dialog', (media[id]?.type === 'figure' || !!photos[id]?.file))
     if(id==='reactorSource'){
-      $('#modalTitle').textContent='표지 개념도 출처'
+      $('#modalTitle').textContent='실험 장치 개념도 출처'
       modal.innerHTML='<div class="record-view"><h2>커피박 수열탄화 반응기</h2><p>Hyeok-Jin Kim과 Sea-Cheon Oh의 2021년 논문 「Hydrothermal Carbonization of Spent Coffee Grounds」 그림 2를 바탕으로 교반기와 가열부, 센서 위치를 단순화해 다시 그렸다. 실제 장치의 치수와 비례를 표시한 설계도는 아니다.</p><div class="references"><a href="#F04">원도판 보기 '+icon('plus')+'</a>'+link('coffee','Applied Sciences 11, 6542')+'<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.3390/app11146542">DOI</a><a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div>'
     } else if (id === 'sources') showSources()
     else if (records.has(id)) showRecord(records.get(id))
@@ -186,7 +186,10 @@
       history.back()
     } else {
       // Direct links have no in-page history entry to return to.
-      const target = location.hash==='#reactorSource'?'#home':location.hash==='#P07'?'#profile':photos[location.hash.slice(1)] ? '#photos' : dialog.classList.contains('figure-dialog') ? '#research' : '#archive'
+      const id = location.hash.slice(1)
+      const place = {reactorSource:'research',K05:'home',P07:'start',K06:'voice',K07:'voice',K08:'voice',K01:'recording'}
+      const target = '#' + (place[id] || (photos[id] ? 'photos' : dialog.classList.contains('figure-dialog') ? 'research' : 'archive'))
+      reveal(target.slice(1))
       history.replaceState(null, '', target)
       closeOverlay()
       $(target).scrollIntoView()
@@ -208,6 +211,18 @@
     if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) requestClose()
   }
 
+  $('#endIndex').onclick=()=>{
+    $('#archive').hidden=true
+    history.replaceState(null,'','#readIndex')
+    $('#readIndex').focus({preventScroll:true})
+    $('#readIndex').scrollIntoView({block:'center'})
+  }
+  function reveal(id) {
+    if (id==='archive' || id==='papers') $('#archive').hidden=false
+    const el=document.getElementById(id)
+    if(el?.matches('details'))el.open=true
+    if(id==='recording') $('#talks-book').open=true
+  }
   function route() {
     const id = location.hash.slice(1)
     if (isOverlay(id)) openOverlay(id)
@@ -216,6 +231,7 @@
         closeOverlay()
         if (location.hash === sourceHash) return
       }
+      reveal(id)
       if (id === 'papers') {
         reset('학술지 논문')
         $('#archive').scrollIntoView()
@@ -227,6 +243,7 @@
     const control = event.target.closest('a[href^="#"], [data-search], [data-sources], [data-clear]')
     if (!control) return
     const id = control.hasAttribute('data-sources') ? 'sources' : control.hash?.slice(1)
+    reveal(id)
     if (isOverlay(id)) {
       event.preventDefault()
       if (!dialog.open) sourceHash = location.hash
@@ -239,6 +256,7 @@
       route()
     } else if (control.hasAttribute('data-search') || control.hasAttribute('data-clear')) {
       reset()
+      reveal('archive')
       if (location.hash !== '#archive') location.hash = 'archive'
       $('#archive').scrollIntoView()
       q.focus({ preventScroll: true })
@@ -272,8 +290,8 @@
     const heading = profile ? '주요 약력' : '전체 연보'
     printArea.innerHTML = '<header><h1>오세천 &nbsp; ' + heading + '</h1><p>吳世千 &nbsp; / &nbsp; Sea Cheon Oh, Ph.D.</p>' +
       '<p>국립공주대학교 환경공학과 교수 &nbsp; · &nbsp; 폐기물에너지와 자원재활용 &nbsp; · &nbsp; ohsec@kongju.ac.kr</p>' +
-      '<small>개인 학술 아카이브 &nbsp; / &nbsp; 자료 기준 ' + esc(asOf) +
-      (profile ? '' : ' &nbsp; / &nbsp; 학술·교육·공공 활동 109건') + '</small></header>' +
+      '<small>연구와 삶 &nbsp; / &nbsp; 자료 기준 ' + esc(asOf) +
+      (profile ? '' : ' &nbsp; / &nbsp; 학술·교육·공공 활동 111건') + '</small></header>' +
       (profile ? '<dl>' + profileRows.map(([d, t]) => '<dt>' + esc(d) + '</dt><dd>' + esc(t) + '</dd>').join('') +
         '</dl>' + references(['evrProfile', 'grant16', 'grad', 'bio', 'hd', 'kh', 'bio26', 'data']) :
         entries.map(r => '<article><small>' + r.id + ' &nbsp; / &nbsp; ' + metadata(r) +
