@@ -3,527 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b14">
+  <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#101e30">
-  <meta name="description" content="오민석 포트폴리오. 보라매병원 방사선사, 그리즐리즈 단장, MIN COMPANY 대표. 기회가 왔을 때, 저는 늘 타석에 있었습니다.">
-  <title>오민석 | LUCKY94 — 90% LUCK. 10% TIMING.</title>
+  <title>OH! FAMILY — 한 지붕 아래, 세 명의 히어로</title>
+  <meta name="description" content="환경공학자 아빠, 가족의 마음을 읽는 엄마, 본업만 몇 개인지 모를 아들. 우리 집 세 히어로의 이야기를 펼쳐 보세요.">
   <link rel="canonical" href="https://minseokkjj.github.io/lucky94/">
-  <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:site_name" content="LUCKY94">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OH! COMICS">
+  <meta property="og:title" content="OH! FAMILY — 한 지붕 아래, 세 명의 히어로">
+  <meta property="og:description" content="연구실의 두뇌파, 우리 집의 태양, 멈출 줄 모르는 만능 아들. 세 식구의 히어로물을 공개합니다.">
   <meta property="og:url" content="https://minseokkjj.github.io/lucky94/">
-  <meta property="og:title" content="오민석, 한 사람이 곧 하나의 산업이다">
-  <meta property="og:description" content="보라매병원 혈관조영실 방사선사, 야구단장, 투자자, AI 기업 대표. 본인은 이 모든 걸 ‘90% 운’으로 설명한다.">
-  <meta property="og:image" content="https://minseokkjj.github.io/lucky94/assets/share/minseok-94.jpg">
-  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image" content="https://minseokkjj.github.io/lucky94/assets/family/cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="마침내, 오민석. 선글라스를 쓴 오민석과 금빛 LUCKY94 서명">
+  <meta property="og:image:alt" content="세 식구의 사진을 바탕으로 그린 OH! FAMILY 히어로 만화 표지">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/mark.svg">
-  <link rel="preload" as="font" href="assets/anton.ttf" type="font/ttf" crossorigin>
-  <link rel="preload" as="font" href="assets/pretendard.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/oh/cover.jpg">
-  <link rel="stylesheet" href="style.css?v=10">
-  <link rel="stylesheet" href="cinema.css?v=9">
-  <link rel="stylesheet" href="research.css?v=12">
-  <script defer src="app.js?v=10"></script>
-  <script defer src="research.js?v=12"></script>
-  <script defer src="assets/research/wrist.js"></script>
-  <script defer src="media.js?v=9"></script>
+  <script>
+    // Keep old LUCKY94 links, including deep links sent in chat, on the same origin.
+    const legacy = /^(?:home|profile|family|baseball|career|archive|research|comparison|presentation|papers|partners|investment|stocks|profits|hobbies|vocal|golf|travel|ai|building|company|websites|interview)$/;
+    if (legacy.test(location.hash.slice(1)) || (!location.hash && /^9[0-7]$/.test(new URLSearchParams(location.search).get('v')))) {
+      location.replace('minseok.html' + location.search + location.hash);
+    }
+  </script>
+  <link rel="icon" href="assets/family/mark.svg">
+  <link rel="preload" href="assets/family/squad.webp" as="image">
+  <link rel="preload" href="assets/family/bangers.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="family.css">
+  <script src="family.js" defer></script>
 </head>
 <body>
-<header class="mast">
-  <a href="#home" class="wordmark" aria-label="Lucky 94 첫 화면">LUCKY<i>94</i></a>
-  <nav aria-label="포트폴리오" id="nav">
-    <a href="#profile">성장기</a>
-    <a href="#baseball">야구</a>
-    <a href="#career">약력</a>
-    <a href="#research">방사선학</a>
-    <a href="#papers">연구 목록</a>
-    <a href="#investment">투자</a>
-    <a href="#hobbies">취미</a>
-    <a href="#vocal">보컬</a>
-    <a href="#golf">골프</a>
-    <a href="#travel">여행</a>
-    <a href="#ai">AI 랩</a>
-    <a href="#company">사업</a>
-    <a href="#interview">인터뷰</a>
+<svg class="defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bolt" viewBox="0 0 24 34"><path d="M12 1h11L13 13h9L1 34l7-16H1Z" fill="currentColor"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.8"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 0 3 8.4 9 .6-7 5.5L19.4 24 12 19l-7.4 5L7 14.5 0 9l9-.6Z" fill="currentColor"/></symbol>
+</svg>
+<header class="bar">
+  <a class="brand" href="#cover" aria-label="오 패밀리 표지로"><span>OH! COMICS</span></a>
+  <nav aria-label="가족 홈페이지">
+    <a href="#cover" aria-current="location">표지</a>
+    <a href="#members">구성원</a>
   </nav>
-  <div class="settings">
-    <button class="menu" aria-expanded="false" aria-label="메뉴 열기" aria-controls="nav"><span></span><span></span></button>
+  <div class="tools">
+    <button id="photo" aria-label="가족사진 보기" title="가족사진 보기" aria-haspopup="dialog" aria-controls="original">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="8.1" cy="9.3" r="1.5"/><path d="m3 17 5-4 3 2 4.5-5 6 6.8"/></svg>
+      <span>가족사진</span>
+    </button>
+    <button id="share" aria-label="가족 홈페이지 공유" title="공유하기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.8"/><circle cx="18" cy="5" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="m7.5 10.7 8-4.4m-8 7 8 4.4"/></svg>
+    </button>
   </div>
-  <div class="progress"></div>
 </header>
 <main>
-  <section id="home" class="intro" aria-label="LUCKY94 소개">
-    <div class="cover sticky">
-      <div class="photo">
-        <div class="portrait">
-          <video id="opening" muted autoplay playsinline webkit-playsinline loop preload="auto" poster="assets/oh/cover.jpg" aria-label="오민석의 오프닝 영상">
-            <source media="(max-width: 900px), (pointer: coarse)" src="assets/oh/opening-light.mp4" type="video/mp4">
-            <source src="assets/oh/opening.mp4" type="video/mp4">
-          </video>
-          <img class="loop-preview" data-src="assets/opening-loop.webp" alt="" hidden>
-        </div>
-        <div class="seoul">
-          <img src="assets/oh/young.webp" alt="낙엽 위에 앉은 어린 오민석">
-          <img src="assets/oh/family.webp" alt="부모님과 어린 시절의 오민석">
-        </div>
-      </div>
-      <div class="coverCopy">
-        <div class="kicker"><span class="slashes" aria-hidden="true"></span> 오민석 &nbsp; / &nbsp; MIN-SEOK OH</div>
-        <h1 lang="en"><span>90% LUCK.</span><span>10% TIMING.</span></h1>
-        <p class="quote">운이 좋았냐고요? 물론입니다.<br>다만 기회가 왔을 때, 저는 늘 타석에 있었습니다.</p>
-      </div>
-      <a class="scroll" href="#profile">
-        <svg viewBox="0 0 22 32" aria-hidden="true"><rect width="19" height="29" x="1.5" y="1.5" rx="9.5"></rect><path d="M11 8v5"/></svg>
-        SCROLL TO EXPLORE
-      </a>
-      <div class="sign">
-        <img src="assets/signature.svg" alt="">
-        <button type="button" class="transport" aria-label="오프닝 일시 정지" aria-controls="opening"></button>
-      </div>
-      <div class="identity" id="profile">
-        <div class="kicker"><span class="slashes"></span>1994 — 2013 &nbsp; / &nbsp; 서울에서 천안으로</div>
-        <h2><span>12년 동안</span><span>결석은 <em>0일.</em></span></h2>
-        <p>서울 삼양동에서 천안으로. 내 인생 최초의 장기 투자자는 부모님이었다. 초중고 수업일은 모두 <strong>2,527일.</strong></p>
-        <p>고1 생활기록부에 나란히 적힌 두 칸.<br>특기는 <strong>야구</strong>, 장래희망은 <strong>방사선사</strong>. 둘 다 아직 하고 있다.</p>
-        <button class="folio-link" type="button" data-entry="school" aria-haspopup="dialog">6년 개근상부터 총장상까지 · 수상 33건 <b>↗</b></button>
-      </div>
-      <div class="ribbon" aria-hidden="true">
-        <div class="tape"><div><b>RADIOLOGIC TECHNOLOGIST</b><i></i><b>BASEBALL GM</b><i></i><b>INVESTOR</b><i></i><b>AI BUILDER</b><i></i><b>EARLY ADOPTER</b><i></i><b>MIN COMPANY FOUNDER</b><i></i></div></div>
-      </div>
+  <section id="cover" aria-labelledby="cover-title">
+    <div class="scene">
+      <img class="squad" src="assets/family/squad.webp" fetchpriority="high" width="1751" height="898" alt="분자 모형을 든 아버지와 금빛 스카프의 어머니, 야구 배트와 기타를 멘 아들을 실제 가족사진에서 영감을 받아 그린 AI 만화 표지">
+      <div class="sparks"></div>
     </div>
+    <div class="lead">
+      <div class="title-lock">
+        <div class="issue" lang="en"><span>VOL. 01</span><i></i><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <h1 id="cover-title" lang="en" aria-label="OH! FAMILY">
+          <span class="oh" data-text="OH!">OH!</span>
+          <span class="family" data-text="FAMILY">FAMILY</span>
+        </h1>
+      </div>
+      <p>한 지붕 아래, 세 명의 히어로.</p>
+      <a class="turn" href="#members"><b>구성원 보기</b><svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+    <a class="cue" href="#members" aria-label="아래로 스크롤하여 구성원 보기"><span>SCROLL</span><svg aria-hidden="true" viewBox="0 0 24 16"><path d="m2 2 10 10L22 2" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
   </section>
-
-  <section id="baseball" class="feature sports">
-    <div class="scene sticky">
-      <div class="visual clubshot">
-        <img src="assets/oh/team.webp" alt="그리즐리즈 선수 아홉 명의 단체사진" loading="lazy" decoding="async">
+  <section id="members" aria-labelledby="members-title">
+    <div class="roster">
+      <div class="heading">
+        <div class="chapter" lang="en"><svg><use href="#bolt"/></svg> MEET THE HEROES</div>
+        <h2 id="members-title">우리 집 히어로<span>들</span></h2>
       </div>
-      <div class="feature-text">
-        <div class="kicker"><span class="slashes"></span> BASEBALL &nbsp; / &nbsp; GENERAL MANAGER</div>
-        <h2>세 개의 팀.<br><em>두 번의 창단.</em></h2>
-        <p>성성중에서 친구들을 모아 첫 팀을 꾸렸다. 한서대에선 매주 금요일 오후 두 시가 훈련 시간이었다. 그때 함께 뛰던 선배들과 그리즐리즈를 창단했다. 지금도 단장으로 뛴다.</p>
-        <ul class="teams">
-          <li><strong>성성유니온즈</strong> 성성중학교 · 창단</li>
-          <li><strong>크라이시스</strong> 한서대 · 회장 · 2015 결산 발표</li>
-          <li><strong>그리즐리즈 <img src="assets/oh/crest.webp" alt="그리즐리즈 엠블럼" loading="lazy" decoding="async"></strong> 공동 창단 · 현 단장</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="career" class="folio-page bio" aria-labelledby="bio-head">
-    <div class="bio-art">
-      <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-        <clipPath id="suit" clipPathUnits="objectBoundingBox">
-          <path transform="scale(.003333333 .0025)" d="M0 400V319 Q20 313 62 294L84 269L85 266Q78 251 73 234Q60 239 63 217Q54 192 54 167Q48 155 48 132Q40 105 56 79Q72 47 119 43Q136 28 160 34L193 41Q214 46 228 68Q263 96 245 166Q250 167 242 194L239 211Q244 229 232 227Q227 244 221 259L241 283Q255 295 300 306V400Z"/>
-        </clipPath>
-      </defs></svg>
-      <div class="aperture"></div>
-      <div class="headshot"><img src="assets/research/minseok.jpg" alt="정장에 파란색 넥타이를 착용한 오민석" width="300" height="400"></div>
-      <img class="autograph" src="assets/signature.svg" alt="">
-    </div>
-    <div class="bio-copy">
-      <div class="kicker"><span class="slashes"></span> RADIOLOGIC TECHNOLOGIST</div>
-      <h2 id="bio-head">방사선사 <em>오민석</em></h2>
-      <p class="hospital">서울대학교병원 운영 <strong>서울특별시보라매병원</strong><br><strong>현 재직</strong> · 영상의학과 혈관조영실 (Angio)</p>
-      <dl class="positions">
-        <div><dt>학력·면허</dt><dd>한서대학교 방사선학과 졸업<br>2017. 02. 28. 방사선사 면허 취득</dd></div>
-        <div><dt>임상실습</dt><dd>서울아산병원 · 서산중앙병원</dd></div>
-        <div><dt>근무 이력</dt><dd><i>전</i> 일반촬영실 · CT실　<b>현</b> 혈관조영실</dd></div>
-        <div><dt>영상의학과</dt><dd><b>현</b> 학술팀　<i>전</i> 업무추진팀<br>일반촬영실 4번방 신규 장비 세팅 총괄</dd></div>
-        <div><dt>외부 활동</dt><dd><i>전</i> 보라매파트너스 조직문화파트<br><small>2023. 06. — 2025. 05.</small></dd></div>
-      </dl>
-      <a href="https://snurad.snu.ac.kr/main/index.php?m_cd=10&amp;ssk_id=3" class="source-link" target="_blank" rel="noopener noreferrer">영상의학과 구성원 ↗</a>
-    </div>
-  </section>
-
-  <section id="archive" class="reel records clinical" aria-label="면허와 임상 현장" style="--distance:calc(var(--vh) * 1.46)">
-    <div class="theatre">
-      <article class="take document license">
-        <div class="picture"><img src="assets/oh/license.webp" alt="오민석의 방사선사 면허증 전체" width="1098" height="1460" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>2017. 02. 28. &nbsp; / &nbsp; LICENSE</div><h2>진로희망란에서<br><em>면허증으로.</em></h2><p>고등학교 때 진로희망란에 쓴 네 글자, 방사선사. 한서대에서 방사선학을 공부하고 두 병원에서 실습을 마친 뒤, 국가시험에 합격했다.</p>
-          <div class="training" aria-label="실습 및 재직 기관">
-            <div><span>임상실습</span><div class="institutes">
-              <a href="https://www.amc.seoul.kr/asan/main.do" target="_blank" rel="noopener noreferrer" aria-label="서울아산병원 공식 홈페이지"><img src="assets/research/seoul-asan.png" width="140" height="38" alt="서울아산병원"></a>
-              <a href="https://www.isjh.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="서산중앙병원 공식 홈페이지"><img src="assets/research/seosan.svg" width="180" height="45" alt="서산중앙병원"></a>
-            </div></div>
-            <div><span>현 재직</span><div class="institutes">
-              <a href="https://snurad.snu.ac.kr/main/index.php?m_cd=10&amp;ssk_id=3" target="_blank" rel="noopener noreferrer" aria-label="서울특별시보라매병원 영상의학과 구성원"><img src="assets/research/boramae.png" width="600" height="163" alt="서울대학교병원 운영 서울특별시보라매병원"></a>
-            </div></div>
+      <div class="lineup">
+        <a href="oh/index.html" class="member father" aria-labelledby="dad-name dad-tag">
+          <div class="art"><img src="assets/family/trio.webp" alt="" width="1774" height="887" loading="lazy"></div>
+          <span class="number" lang="en">01</span>
+          <div class="bio">
+            <span class="tag" id="dad-tag">아빠 · 천재 과학자</span>
+            <h3 id="dad-name">오세천</h3>
+            <p>남들이 커피 찌꺼기를 버릴 때, 아빠는 거기서 연료를 만드는 법을 찾았다.</p>
+            <span class="read">교수의 연구와 삶 <svg><use href="#arr"/></svg></span>
           </div>
-        </div>
-      </article>
-      <article class="take work">
-        <div class="picture"><img src="assets/oh/general.webp" alt="일반촬영실에서 촬영 장비를 조정하고 있는 오민석" width="1234" height="1212" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>2017. 10. 10. &nbsp; / &nbsp; RADIOGRAPHY</div><h2>첫 출근은<br><em>일반촬영실.</em></h2><p>처음엔 장비도, 병원의 하루도 낯설었다. 1년 뒤엔 야간근무를 맡았다. 일반촬영실 4번방에 새 장비를 들일 때는 내가 세팅을 총괄했다.</p>
-        <button type="button" class="folio-link" data-zoom="assets/oh/general.webp" aria-label="일반촬영실 근무 사진 크게 보기">근무 사진 확대 <b>＋</b></button></div>
-      </article>
-      <article class="take practice">
-        <div class="picture"><img src="assets/oh/medic.webp" alt="병원에서 근무복을 입은 오민석" loading="lazy"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span> NIGHT SHIFT &nbsp; / &nbsp; CT</div><h2>운이 내 대신<br><em>밤을 새진 않았다.</em></h2><p>코로나19 때는 밤마다 병동으로 장비를 밀고 가 확진 환자의 이동식 X선 촬영을 전담했다. 생활치료센터에서도 일했다.</p><p>CT실로 옮긴 뒤엔 동료들이 오기 전 조영제를 채우고 전날 남은 3D 영상 작업을 마쳤다.</p>
-        <button type="button" class="folio-link" data-zoom="assets/oh/medic.webp" aria-label="병원에서 찍은 사진 크게 보기">근무 사진 확대 <b>＋</b></button></div>
-      </article>
-      <div class="timeline" aria-hidden="true"><i></i><i></i><i></i></div>
-    </div>
-  </section>
-
-  <section class="folio-page ct" id="research" aria-labelledby="research-head">
-    <div class="instrument">
-      <div class="orbit">
-        <img src="assets/research/wrist.webp" width="1100" height="1200" alt="오른손의 손목뼈와 아래팔뼈 해부 모형" loading="lazy">
-        <canvas data-wrist aria-label="오른손 해부 모형 회전. 좌우로 끌거나 방향키를 누르세요." tabindex="0"></canvas>
-        <div class="scan" aria-hidden="true"></div>
-        <button data-wrist-reset type="button" aria-label="모형 각도 초기화">↺ 초기화</button>
-        <span class="hint">↔　좌우로 돌려보기</span>
+        </a>
+        <a href="mother/index.html" class="member mother" aria-labelledby="mom-name mom-tag">
+          <div class="art"><img src="assets/family/trio.webp" alt="" width="1774" height="887" loading="lazy"></div>
+          <span class="number" lang="en">02</span>
+          <div class="bio">
+            <span class="tag" id="mom-tag">엄마 · 우리 집의 태양</span>
+            <h3 id="mom-name">그녀의 시간</h3>
+            <p>엄마는 문제를 냈고 아들은 문제를 일으켰다. 그래도 늘 맞은편엔 엄마가 있었다.</p>
+            <span class="read">엄마의 열 장면 <svg><use href="#arr"/></svg></span>
+          </div>
+        </a>
+        <a href="minseok.html" class="member son" aria-labelledby="son-name son-tag">
+          <div class="art"><img src="assets/family/trio.webp" alt="" width="1774" height="887" loading="lazy"></div>
+          <span class="number" lang="en">03</span>
+          <div class="bio">
+            <span class="tag" id="son-tag">아들 · 폭주하는 만능캐</span>
+            <h3 id="son-name">오민석</h3>
+            <p>병원에선 방사선사, 야구장에선 단장. 기타에 보컬에 투자까지, 하루가 몇 시간인 걸까?</p>
+            <span class="read">LUCKY94 <svg><use href="#arr"/></svg></span>
+          </div>
+        </a>
       </div>
-      <span class="model-id">R &nbsp; / &nbsp; WRIST</span>
-      <a href="assets/research/credits.txt" target="_blank" rel="noopener" class="model-credit">교육용 해부 모형 · BodyParts3D ↗</a>
-    </div>
-    <div class="ct-copy">
-      <div class="kicker"><span class="slashes"></span>CT &nbsp; / &nbsp; 3D VOLUME RENDERING</div>
-      <h2 id="research-head">매끈한 영상에<br><em>가려진 한 줄.</em></h2>
-      <p>CT 단면에 보이던 금이 3차원 영상에서는 흐려졌다. 같은 데이터로 골절선의 끝까지 보여 줄 수 있을까?</p>
-      <p>손목 선상골절 환자 <strong>30명</strong>의 CT를 <strong>0.45 mm</strong> 간격으로 재구성했다. 경력 10년 이상의 방사선사 5명이 Bone과 Standard 두 방식을 비교했다.</p>
-      <a class="folio-link" href="#comparison">두 알고리즘 비교 <b>↓</b></a>
+      <div class="end"><small>가족사진을 바탕으로 AI로 그린 만화입니다.</small><a href="#cover">표지로 <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
     </div>
   </section>
-
-  <section class="folio-page comparison" id="comparison" aria-labelledby="result-head">
-    <div class="result-copy">
-      <div class="kicker"><span class="slashes"></span> RESULTS &nbsp; / &nbsp; 손목 선상골절</div>
-      <div class="results-readout" aria-live="polite" aria-atomic="true">
-        <div id="assess-copy"><h2 id="result-head">가장 큰 차이는<br><em>골절선의 선명도.</em></h2>
-        <p id="result-note">골절 경계가 얼마나 또렷한지 평가했다. Bone은 4.81점, Standard는 3.42점. 5점 만점에 <strong>1.39점</strong> 차이였다.</p></div>
-        <div id="contrast-copy" aria-hidden="true"><h2 id="contrast-head">가느다란 끝까지<br><em>얼마나 보일까?</em></h2>
-        <p>골절선 중앙과 끝에서 CT값의 차이를 쟀다. 끝부분에서 대비는 Bone이 <strong>13 HU</strong>, Standard가 <strong>83 HU</strong> 줄었다.</p></div>
-      </div>
-      <button class="folio-link" type="button" data-entry="wrist" aria-haspopup="dialog">연구 방법과 한계 <b>↗</b></button>
-    </div>
-    <div class="results-panel">
-      <div class="result-switch" role="group" aria-label="연구 결과 선택">
-        <button type="button" aria-pressed="true" aria-controls="assess" data-result="assess">영상 평가</button>
-        <button type="button" aria-pressed="false" aria-controls="contrast" data-result="contrast">골절선의 중앙과 끝</button>
-      </div>
-      <figure class="evidence" id="assess">
-        <figcaption>3차원 영상 평가 <span>평균 점수 · 5점 만점</span></figcaption>
-        <div class="scorebars"></div>
-        <small>오민석 외 4인 · 연구 원고 표 6, 학회 발표자료 12쪽</small>
-      </figure>
-      <figure class="evidence" id="contrast" aria-hidden="true">
-        <figcaption>골절선의 대비 <span>평균 CT값 차이 · HU</span></figcaption>
-        <div class="contrast-plot"></div>
-        <small>오민석 외 4인 · 연구 원고 표 10, 학회 발표자료 15쪽</small>
-      </figure>
-    </div>
-  </section>
-
-  <section id="presentation" class="folio-page congress" aria-labelledby="congress-head">
-    <button type="button" class="group-photo" data-zoom="assets/research/chuncheon-2024.jpg" aria-label="춘계학술대회 단체사진 크게 보기">
-      <img src="assets/research/chuncheon-2024.jpg" width="1400" height="1050" loading="lazy" alt="제25회 대한CT영상기술학회 춘계학술대회 포토월 앞에 나란히 선 오민석과 동료들">
-      <span class="expand" aria-hidden="true"></span>
-    </button>
-    <div class="congress-copy">
-      <div class="kicker"><span class="slashes"></span>2024. 04. 27. &nbsp; / &nbsp; 춘천</div>
-      <h2 id="congress-head">CT실에서 <em>학회 연단으로.</em></h2>
-      <p>강원대학교 백령아트센터에서 열린 제25회 대한CT영상기술학회 춘계학술대회. 동료들과 함께 쓴 손목 골절 연구를 제1저자로서 발표했다.</p>
-      <button type="button" class="podium" data-zoom="assets/oh/congress.webp" aria-label="학회 발표 현장 크게 보기">
-        <img src="assets/oh/congress.webp" width="1315" height="658" loading="lazy" alt="학회 연단과 스크린에 띄운 영문 발표 표지">
-        <span>구연 발표 현장 <b aria-hidden="true">＋</b></span>
-      </button>
-      <div class="links"><a href="https://ebook-product.kyobobook.co.kr/scholar/4010069093653" target="_blank" rel="noopener noreferrer">초록집 43–45쪽 ↗</a><a href="https://webzine.krta.or.kr/healthy-organization/2024-대한ct영상기술학회-제25회-춘계학술대회-개최/" target="_blank" rel="noopener noreferrer">학회 개최 기록 ↗</a></div>
-    </div>
-  </section>
-
-  <section id="papers" class="folio-page paper-index" aria-labelledby="papers-head">
-    <div class="index-head">
-      <div class="kicker"><span class="slashes"></span> RESEARCH &nbsp; / &nbsp; 01 — 04</div>
-      <h2 id="papers-head">연구와 발표</h2>
-      <p>대학에서 복부지방 두께를 재던 일은 병원에서 새 질문으로 이어졌다. 촬영 조건을 바꾸면 같은 몸이 어떻게 다르게 보일까?</p>
-    </div>
-    <div class="papers-list">
-      <button data-entry="wrist" aria-haspopup="dialog"><span>01</span><span><small>2024 &nbsp; CT 학회 · 제1저자 · 구연 발표</small><strong>손목 골절선과 3D 재구성</strong></span><b>↗</b></button>
-      <button data-entry="neck" aria-haspopup="dialog"><span>02</span><span><small>2023 &nbsp; 대한방사선사 학술대회 · 공저자</small><strong>경추 촬영을 위한 X선 입사각</strong></span><b>↗</b></button>
-      <button data-entry="chest" aria-haspopup="dialog"><span>03</span><span><small>공동 연구 원고 · 공저자</small><strong>흉부 촬영의 선량과 화질</strong></span><b>↗</b></button>
-      <button data-entry="student" aria-haspopup="dialog"><span>04</span><span><small>한서대학교 방사선학과 · 학부 공동 발표</small><strong>초음파와 CT로 잰 복부지방</strong></span><b>↗</b></button>
-    </div>
-  </section>
-
-  <section id="partners" class="reel records" aria-label="보라매파트너스 활동" style="--distance:calc(var(--vh) * 0.88)">
-    <div class="theatre">
-      <article class="take document">
-        <div class="picture"><img src="assets/oh/appointment.webp" alt="보라매파트너스 조직문화파트 임명장 발췌" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>2023. 06. — 2025. 05.</div><h2>전 보라매파트너스.<br><em>동료를 위한 2년.</em></h2><p>부서장 추천으로 조직문화파트에 합류했다. 이번 과제는 매일 함께 출근하는 동료들의 근무 만족도를 높이는 일이었다.</p></div>
-      </article>
-      <article class="take camp">
-        <div class="picture"><img src="assets/oh/camp.webp" alt="보라매파트너스 활동으로 참여한 가족캠프 단체사진" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span> BORAMAE PARTNERS</div><h2>보라매파트너스<br><em>가족캠프.</em></h2><p>보라매파트너스 활동으로 동료들과 가족캠프에 함께했다. 매일 촬영하는 사람이지만, 이날만큼은 나도 사진 속에 있다.</p></div>
-      </article>
-      <div class="timeline" aria-hidden="true"><i></i><i></i></div>
-    </div>
-  </section>
-
-  <section id="investment" class="feature money">
-    <div class="scene sticky">
-      <div class="visual"><img src="assets/oh/apartment.webp" alt="검단신도시 푸르지오 더베뉴의 야경" loading="lazy"></div>
-      <button type="button" class="expand" data-zoom="assets/oh/apartment.webp" aria-label="검단신도시 푸르지오 더베뉴 야경 크게 보기"></button>
-      <div class="feature-text">
-        <div class="kicker"><span class="slashes"></span> PERSONAL INVESTMENT</div>
-        <h2 class="stat" aria-label="시세차익 3억 원"><span aria-hidden="true">+₩<span id="amount">300,000,000</span></span></h2>
-        <strong class="deal">검단신도시 푸르지오 더베뉴 <span>매각 시세차익</span></strong>
-        <p>다들 고개를 저을 때 검단신도시 푸르지오 더베뉴에 청약했다. 5년간 직접 살다 매각했다. 입지를 분석하는 가장 확실한 방법은 매일 그곳에서 출근하는 것이었다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="stocks" class="markets editorial">
-    <div>
-      <div class="kicker"><span class="slashes"></span> EQUITIES &nbsp; / &nbsp; KOREA &amp; USA</div>
-      <h2>장 마감도<br><em>시차로 극복한다.</em></h2>
-      <p>검단에서는 5년을 기다렸다. 서울과 뉴욕에서는 짧은 승부로 수익을 냈다. 한국과 미국 주식시장을 오가는 단기 매매. 표지에 적힌 ‘10%의 타이밍’이 가장 바빠지는 순간이다.</p>
-    </div>
-    <div class="clocks" aria-label="서울과 뉴욕의 현재 시각">
-      <div class="clock" data-zone="Asia/Seoul">
-        <div class="dial" aria-hidden="true"><i class="hour"></i><i class="minute"></i></div>
-        <strong lang="en">SEOUL</strong><time>서울</time>
-      </div>
-      <div class="clock" data-zone="America/New_York">
-        <div class="dial" aria-hidden="true"><i class="hour"></i><i class="minute"></i></div>
-        <strong lang="en">NEW YORK</strong><time>뉴욕</time>
-      </div>
-    </div>
-  </section>
-
-  <section id="profits" class="reel returns" aria-label="증권 계좌에서 고른 네 달의 실현수익" style="--distance:calc(var(--vh) * 1.77)">
-    <div class="theatre">
-      <article class="take statement">
-        <div class="picture"><img src="assets/oh/mar.webp" alt="3월 증권 계좌 실현수익 화면, 5,872,061원" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>REALIZED PROFIT &nbsp; / &nbsp; 01 OF 04</div><h2>선별한 네 달의 실현수익</h2><div class="sum">+₩21,551,365</div>
-          <p>종목도 제가 고르고,<br>포트폴리오에 실을 달도 제가 골랐습니다.</p>
-          <div class="month"><b>3월</b><strong>+5,872,061원</strong></div>
-          <small>3·4·8·9월 계좌에 표시된 매매수익, 배당금, 이자 합계</small></div>
-      </article>
-      <article class="take statement">
-        <div class="picture"><img src="assets/oh/apr.webp" alt="4월 증권 계좌 실현수익 화면, 10,449,685원" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>REALIZED PROFIT &nbsp; / &nbsp; 02 OF 04</div><h2>선별한 네 달의 실현수익</h2><div class="sum">+₩21,551,365</div>
-          <p>종목도 제가 고르고,<br>포트폴리오에 실을 달도 제가 골랐습니다.</p>
-          <div class="month"><b>4월</b><strong>+10,449,685원</strong></div>
-          <small>3·4·8·9월 계좌에 표시된 매매수익, 배당금, 이자 합계</small></div>
-      </article>
-      <article class="take statement">
-        <div class="picture"><img src="assets/oh/aug.webp" alt="8월 증권 계좌 실현수익 화면, 3,525,998원" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>REALIZED PROFIT &nbsp; / &nbsp; 03 OF 04</div><h2>선별한 네 달의 실현수익</h2><div class="sum">+₩21,551,365</div>
-          <p>종목도 제가 고르고,<br>포트폴리오에 실을 달도 제가 골랐습니다.</p>
-          <div class="month"><b>8월</b><strong>+3,525,998원</strong></div>
-          <small>3·4·8·9월 계좌에 표시된 매매수익, 배당금, 이자 합계</small></div>
-      </article>
-      <article class="take statement">
-        <div class="picture"><img src="assets/oh/sep.webp" alt="9월 증권 계좌 실현수익 화면, 1,703,621원" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>REALIZED PROFIT &nbsp; / &nbsp; 04 OF 04</div><h2>선별한 네 달의 실현수익</h2><div class="sum">+₩21,551,365</div>
-          <p>종목도 제가 고르고,<br>포트폴리오에 실을 달도 제가 골랐습니다.</p>
-          <div class="month"><b>9월</b><strong>+1,703,621원</strong></div>
-          <small>3·4·8·9월 계좌에 표시된 매매수익, 배당금, 이자 합계</small></div>
-      </article>
-      <div class="timeline" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    </div>
-  </section>
-
-  <section id="hobbies" class="feature hobbies">
-    <div class="scene sticky">
-      <div class="visual"><img src="assets/oh/guitar.webp" alt="일렉기타를 연습하는 오민석" loading="lazy"></div>
-      <button type="button" class="expand" data-zoom="assets/oh/guitar.webp" aria-label="일렉기타 사진 크게 보기"></button>
-      <div class="feature-text">
-        <div class="kicker"><span class="slashes"></span> AFTER HOURS &nbsp; / &nbsp; THE ONE-MAN BAND</div>
-        <h2>밴드 멤버 전원이<br><em>같은 사람이다.</em></h2>
-        <p>통기타에 젬베와 카혼으로 리듬을 더했다. 요즘은 학원에서 일렉기타와 보컬까지 배운다. 합주 일정은 만장일치로 정한다.</p>
-        <dl class="credits">
-          <div><dt>스포츠</dt><dd>오랜 배드민턴 동호회 활동과 대회 출전을 거쳐, 지금은 야구와 골프</dd></div>
-          <div><dt>일본어</dt><dd>해외 진출에 대비한 일대일 과외 수강 중</dd></div>
-          <div><dt>AI 개발</dt><dd>쉬는 시간마저 자동화할 기세로 개발 중</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section id="vocal" class="session" aria-label="보컬 레슨 영상">
-    <div class="performance">
-      <video id="lesson" muted autoplay loop playsinline preload="metadata" poster="assets/oh/lesson.jpg" width="540" height="960" aria-label="피아노 반주에 맞춰 노래하는 오민석" src="assets/oh/vocal.mp4"></video>
-      <div class="liner">
-        <div class="kicker"><span class="slashes"></span>LIVE SESSION &nbsp; / &nbsp; 00:31</div>
-        <h2>보컬 오민석.<br><em>섭외비 0원.</em></h2>
-        <p>기타리스트와의 음악적 견해 차이는 아직 없다.<br class="wide"> 레슨비는 두 명분이 나간다.</p>
-        <div class="soundbar">
-          <button id="listen" type="button" aria-controls="lesson" aria-pressed="false">
-            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            <span id="listen-label">듣기</span>
-          </button>
-          <button class="transport" type="button" aria-controls="lesson" aria-label="보컬 영상 일시 정지"></button>
-          <time id="elapsed">00:00</time>
-        </div>
-        <div class="error" role="status" hidden>재생이 어려우면 <a href="assets/oh/vocal.mp4" target="_blank" rel="noopener">영상 파일 열기 ↗</a></div>
-      </div>
-      <div class="song-progress" aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <section id="golf" class="reel fairway" aria-label="골프장으로" style="--distance:calc(var(--vh) * 0.97)">
-    <div class="theatre">
-      <article class="take bag">
-        <div class="picture"><img src="assets/oh/clubs.webp" alt="골프백을 챙겨 나가는 오민석" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>GOLF &nbsp; / &nbsp; BEFORE TEE TIME</div><h2>타석을 옮겨도<br><em>출근은 성실하게.</em></h2><p>오늘의 출근지는 필드.</p></div>
-      </article>
-      <article class="take sunset">
-        <div class="picture"><img src="assets/oh/golf.webp" alt="해 질 무렵 골프장에서 티샷을 하는 모습" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>GOLF &nbsp; / &nbsp; THE SWING</div><h2>이젠 공이<br><em>기다려 준다.</em></h2><p>야구공은 날아오고 셔틀콕은 떨어진다. 골프공은 가만히 있다. 그래서 더 이상하다. 왜 이렇게 어려운지.</p></div>
-      </article>
-      <div class="timeline" aria-hidden="true"><i></i><i></i></div>
-    </div>
-  </section>
-
-  <section id="travel" class="reel voyage" aria-label="일본과 베트남 여행" style="--distance:calc(var(--vh) * 1.67)">
-    <div class="theatre">
-      <article class="take shibuya">
-        <div class="picture"><img src="assets/oh/tokyo.webp" alt="도쿄 시부야 하치코 동상과 오민석" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>JAPAN &nbsp; / &nbsp; SHIBUYA</div><h2>일본과 베트남.<br><em>출근은 아닙니다.</em></h2><p>시부야에 다시 왔다. 하치코는 오늘도 먼저 와 있었다.</p></div>
-      </article>
-      <article class="take banyan">
-        <div class="picture"><img src="assets/oh/tree.webp" alt="베트남 여행 중 커다란 나무 아래 선 오민석" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>VIETNAM &nbsp; / &nbsp; RETURN TRIP</div><h2>여행의 설렘에<br><em>귀가의 익숙함까지.</em></h2><p>베트남에 자주 오다 보니, 이제는 비행기에서 내릴 때 두 기분이 한꺼번에 든다.</p></div>
-      </article>
-      <article class="take friends">
-        <div class="picture"><img src="assets/oh/friends.webp" alt="친구들과 선글라스를 쓰고 찍은 여행 사진" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>OFF DUTY &nbsp; / &nbsp; WITH FRIENDS</div><h2>세 사람의 공통점.<br><em>선글라스와 휴가.</em></h2><p>모처럼 세 사람의 휴가가 겹쳤다. 이 정도면 일정 조율도 팀 스포츠다.</p></div>
-      </article>
-      <div class="timeline" aria-hidden="true"><i></i><i></i><i></i></div>
-    </div>
-  </section>
-
-  <section id="ai" class="reel devices" aria-label="직접 써 본 기기와 AI 개발" style="--distance:calc(var(--vh) * 1.49)">
-    <div class="theatre">
-      <article class="take phone">
-        <div class="picture"><img src="assets/gear/iphone.webp" alt="나침반 앱을 실행한 iPhone 3GS" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>01 &nbsp; / &nbsp; 2009</div><h2>iPhone 3GS</h2><p>한국에 아이폰이 들어오자마자 손에 넣었다. 기술의 미래를 사비로 검증하기 시작한 건 학생 때부터였다.</p></div>
-      </article>
-      <article class="take tablet">
-        <div class="picture"><img src="assets/gear/ipad.webp" alt="초대 아이패드 정면 사진" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>02 &nbsp; / &nbsp; 2010</div><h2>iPad <em>1세대</em></h2><p>다음 해엔 화면이 더 커졌다. 얼리어답터의 책임감도, 지출도 그만큼 커졌다.</p></div>
-      </article>
-      <article class="take glasses">
-        <div class="picture"><img src="assets/gear/g2.webp" alt="Even Realities G2 스마트 안경" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>03 &nbsp; / &nbsp; TODAY</div><h2>Even G2</h2><p>이제는 신기술을 코앞에 두고 산다. 말 그대로.</p></div>
-      </article>
-      <div class="timeline" aria-hidden="true"><i></i><i></i><i></i></div>
-    </div>
-  </section>
-
-  <section id="building" class="editorial building">
-    <div class="kicker"><span class="slashes"></span>AFTER HOURS &nbsp; / &nbsp; AI LAB</div>
-    <div class="lab-text">
-      <h2>신기술은 늘 일찍 샀다.<br><em>이제는 직접 만든다.</em></h2>
-      <div>
-        <p>퇴근 후엔 AI로 투자 자동화 도구와 앱 여러 개, 게임을 개발한다. 컴퓨터도 나름의 부업이 있다. 채굴이다.</p>
-        <a class="readmore" href="#websites">운영 중인 웹사이트 4곳 ↓</a>
-      </div>
-    </div>
-  </section>
-  <section id="company" class="company editorial">
-    <div class="kicker"><span class="slashes"></span> FOUNDER &nbsp; / &nbsp; MIN COMPANY</div>
-    <div class="office">
-      <div class="company-copy">
-        <h2>대표는 인간.<br><em>실무진은 AI.</em></h2>
-        <p>개인 웹사이트 <a href="https://www.mw.ai.kr/" target="_blank" rel="noopener noreferrer">MW</a> 안에 <strong>MIN COMPANY</strong>를 차렸다. 내가 사업 방향을 정하면 AI 에이전트들이 각자 맡은 일을 한다. 회사의 사업 영역은 대표의 호기심과 정확히 일치한다.</p>
-      </div>
-      <dl class="divisions">
-        <div><dt>미디어</dt><dd>YouTube 채널 운영</dd></div>
-        <div><dt>대외활동</dt><dd>설문조사·공모전·이벤트 참여</dd></div>
-        <div><dt>디자인</dt><dd>LINE 스티커 제작</dd></div>
-        <div><dt>이미지</dt><dd>Adobe Stock용 이미지 제작 및 축적</dd></div>
-      </dl>
-    </div>
-  </section>
-  <section id="websites" class="websites">
-    <div class="kicker"><span class="slashes"></span> DIGITAL PORTFOLIO</div>
-    <h2>인터넷에 마련한 <em>네 채의 집.</em></h2>
-    <div class="sites">
-      <a href="https://www.mw.ai.kr/" target="_blank" rel="noopener noreferrer"><strong>MW</strong><p>나의 개인 웹페이지이자<br> MIN COMPANY의 본사</p><span>mw.ai.kr</span></a>
-      <a href="https://www.radipf.co.kr/" target="_blank" rel="noopener noreferrer"><strong>tugo</strong><p>보건의료 전문인력을 위한<br> 논문 작성 사이트</p><span>radipf.co.kr</span></a>
-      <a href="https://www.mif.co.kr/" target="_blank" rel="noopener noreferrer"><strong>mif</strong><p>투자자를 위한<br> 투자 전문 사이트</p><span>mif.co.kr · 로그인 필요</span></a>
-      <a href="https://www.radisam.co.kr/" target="_blank" rel="noopener noreferrer"><strong>radisam</strong><p>나와 병원 동료들을 위한<br> 근무 지원 사이트</p><span>radisam.co.kr</span></a>
-    </div>
-  </section>
-
-  <section id="interview" class="interview">
-    <div>
-      <div class="kicker"><span class="slashes"></span> THE EXCLUSIVE INTERVIEW</div>
-      <h2>본인 단독<br>인터뷰.</h2>
-      <p>섭외와 수락이 거의 동시에 이뤄졌다.</p>
-    </div>
-    <div class="faq">
-      <details open>
-        <summary>본인을 한마디로 표현한다면?</summary>
-        <p>한마디로 될 사람이었으면 명함을 팠죠. 사이트까지 만들었겠어요?</p>
-      </details>
-      <details>
-        <summary>어릴 때부터 비상했다는 소문이 있던데요.</summary>
-        <p>천안 ECC 영어유치원을 거쳐 부성초등학교에서 줄곧 성적 상위권을 지켰습니다. 초등학생 때부터 『성문종합영어』와 『수학의 정석』을 봤죠. 학적은 초등부, 책장은 고등부였습니다.</p>
-      </details>
-      <details>
-        <summary>리더십은 언제부터 발휘했나요?</summary>
-        <p>중2 때는 교칙의 한계를 시험했고, 중3 때는 선도부에서 교칙을 지켰습니다. 양쪽 입장을 모두 경험한 현장형 리더였죠.</p>
-      </details>
-      <details>
-        <summary>의료와 기술에 관심을 갖게 된 계기는요?</summary>
-        <p>어릴 때는 레고로 온갖 걸 만들었고, 중학생 때부터 병원에서 일하고 싶었습니다. 두 꿈이 한서대학교 방사선학과에서 만났죠. 중간에 두정고 배드민턴 코트에서 상당한 시간을 보내긴 했습니다.</p>
-      </details>
-      <details>
-        <summary>일본어를 배우는 특별한 이유가 있나요?</summary>
-        <p>해외 진출에 앞서 언어부터 갖추고 있습니다. 어느 분야로 진출할지는 후보가 너무 많아 아직 심사 중입니다.</p>
-      </details>
-      <details>
-        <summary>MIN COMPANY의 사내 복지가 궁금합니다.</summary>
-        <p>모든 직원에게 안정적인 전력을 공급합니다. 전기료는 대표가 전액 부담하고요.</p>
-      </details>
-      <details>
-        <summary>AI에 맡겨 본 가장 큰 프로젝트는요?</summary>
-        <p>의료와 스포츠, 투자와 기술을 아우르는 한 인물의 브랜드 전략입니다. 그 인물이 누구냐고요? 접니다. 지금 보고 계신 게 그 결과고요.</p>
-      </details>
-    </div>
-  </section>
-
-  <aside class="memoir-link" aria-label="오민석 자서전">
-    <a href="memoir.html" target="_blank" rel="noopener noreferrer" aria-label="그의 일대기 알아보기 (새 탭에서 열기)">
-      <span class="book-cover" aria-hidden="true">
-        <span>오민석 자서전</span>
-        <b>나는 아직<br>타석에 있다</b>
-        <img src="assets/oh/young.webp" alt="" loading="lazy" width="1084" height="814">
-      </span>
-      <span class="book-title">
-        <span class="kicker"><span class="slashes"></span>오민석 자서전 &nbsp; / &nbsp; 집필 중</span>
-        <strong>그의 일대기 알아보기</strong>
-        <span class="book-line">위인전을 기다리다 성격이 급해서 직접 썼다.</span>
-      </span>
-      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <path d="M22 12C17 8 9 7 3 9v25c6-2 14-1 19 3 5-4 13-5 19-3V9c-6-2-14-1-19 3v25"/>
-        <path d="M9 16c3-.3 5 0 8 1.3m-8 5c3-.3 5 0 8 1.3M27 17.3c3-1.3 5-1.6 8-1.3m-8 7.6c3-1.3 5-1.6 8-1.3"/>
-      </svg>
-    </a>
-  </aside>
 </main>
-<footer>
-  <a href="#home" class="wordmark" aria-label="Lucky 94 첫 화면">LUCKY<i>94</i></a>
-  <small>오민석 제공 사진·영상 및 투자 기록 · <a href="assets/research/credits.txt" target="_blank" rel="noopener">사진·로고·해부 모형 출처 ↗</a> · <a href="assets/gear/credits.txt" target="_blank" rel="noopener">기기 사진 출처 ↗</a></small>
-  <a class="back" href="#home">처음으로</a>
-</footer>
-<dialog id="folio" aria-labelledby="folio-title">
-  <div class="folio-mast"><span>LUCKY<i>94</i> &nbsp; / &nbsp; <span id="folio-category"></span></span><button autofocus type="button" aria-label="기록 닫기">닫기 <span aria-hidden="true">×</span></button></div>
-  <div class="folio-body"></div>
+<div id="toast" role="status"></div>
+<dialog id="original" aria-labelledby="photo-title">
+  <form method="dialog">
+    <div><h2 id="photo-title">한 이불 아래, 세 명의 히어로.</h2><button type="submit" aria-label="가족사진 닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
+    <img src="assets/oh/family.webp" width="1098" height="728" alt="나란히 이불을 덮고 앉은 어린 시절의 오민석과 어머니, 아버지의 가족사진" loading="lazy">
+  </form>
 </dialog>
-<dialog id="enlarge" aria-label="사진 확대">
-  <button type="button" aria-label="닫기" autofocus>×</button>
-  <img alt="">
-</dialog>
+<dialog id="copy-dialog" aria-labelledby="copy-heading"><form method="dialog"><label for="copy-url" id="copy-heading">가족 홈페이지 주소</label><input type="text" readonly id="copy-url"><button>닫기</button></form></dialog>
 </body>
 </html>
