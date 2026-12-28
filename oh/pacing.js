@@ -7,7 +7,7 @@
     const a = e.target.closest('a[href^="#"]')
     if (!a) return
     const target = document.getElementById(a.hash.slice(1))
-    if (!target || !target.matches('#home, #start, #profile, #recognition, #research, #voice, #photos, #teaching, #papers, #archive, #recording')) return
+    if (!target || !target.matches('#home, #start, #profile, #recognition, #research, #voice, #photos, #teaching, #papers, #archive, #recording, #epilogue')) return
     e.preventDefault()
     if (location.hash !== a.hash) history.pushState(null, '', a.hash)
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')

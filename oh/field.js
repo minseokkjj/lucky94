@@ -7,7 +7,7 @@
   const source = m => link(m.sourceKeys[0],m.credit)
   const org=out('https://www.kei.re.kr/','한국환경연구원')
   const note = m => {
-    if(m.id==='P07')return '<p>'+m.detail+'</p><div class="references">'+source(m)+out(m.licenseUrl,m.rights)+'<span>이 화면에는 원본을 실었다. 표지에서는 사진 배경을 분리하고 색조를 조정해 에너지 시설을 그린 AI 삽화와 겹쳤다.</span></div>'
+    if(m.id==='P07')return '<p>'+m.detail+'</p><div class="references">'+source(m)+out(m.licenseUrl,m.rights)+'<span>이 화면에는 원본을 실었다. 표지에서는 사진 배경을 분리하고 색조를 조정해 에너지 시설을 그린 AI 삽화와 겹쳤다. 에필로그에서는 같은 인물 사진의 배경을 분리하고 일출 사진의 빛에 맞춰 색조를 조정했다.</span></div>'
     const info=m.author?m.author+' 작성 · ':''
     const extras=m.sourceKeys.slice(1).map(k=>link(k,({keiBio:'자료집 58쪽',keiForumVideo:'녹화 영상'})[k]||'붙임 (HWP)')).join('')
     return '<p>'+m.date+' · '+esc(m.detail)+'</p><p>'+org+' · '+info+'「'+esc(m.work)+'」 · 원본 유지</p><div class="references">'+link(m.sourceKeys[0],'원문')+extras+out(m.licenseUrl,'공공누리 제4유형 · 출처표시, 상업적 이용금지, 변경금지')+'</div>'

@@ -3,7 +3,7 @@
  const {$,$$}=window.UI
  const mast=$('.mast'), menu=$('#menu'), sections=$$('main>section')
  const rail=$('#rail'), dots=$$('#rail a'), nav=$$('nav a')
- const home=$('#home')
+ const home=$('#home'), epilogue=$('#epilogue')
  const slides=$$('.study'), topics=$$('#topics button'), end=slides.length-1
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const wide=matchMedia('(min-width:981px)')
@@ -81,6 +81,11 @@
      home.style.setProperty('--visible',clamp(1.06-cover*1.55))
      home.style.setProperty('--drift',cover*110+'px')
    }
+   const horizon=epilogue.getBoundingClientRect().top
+   if(!reduced.matches && horizon<h && horizon>head-h){
+     const approach=clamp((horizon-head)/Math.max(1,h-head))
+     epilogue.style.setProperty('--approach',approach)
+   }
    const current=sections.reduce((idx,s,i)=>!s.hidden&&s.getBoundingClientRect().top<=h*.51?i:idx,0)
    const endPage=$('.afterword').getBoundingClientRect()
    const onDark=sections[current].classList.contains('night') ||
@@ -105,6 +110,7 @@
    head=mast.offsetHeight
    if(reduced.matches){
     home.removeAttribute('style')
+    epilogue.style.removeProperty('--approach')
     $('#acoustic').removeAttribute('style')
    }
    paint()
@@ -113,7 +119,7 @@
  const observer=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
    if(isIntersecting){target.classList.add('in');observer.unobserve(target)}
  }),{rootMargin:'0px 0px 1% 0px'})
- for(const s of $$('.passage,.newsleaf,.tank,.instrument,.plate-story,.written,.plate-pair,#microscope,.sem-grid figure,#photos,#lecture-photos,#campus,.recognition,.honors,.voice-stage,#lectures article,#dispatches a,.books,#service article')){
+ for(const s of $$('.closing-copy,.passage,.newsleaf,.tank,.instrument,.plate-story,.written,.plate-pair,#microscope,.sem-grid figure,#photos,#lecture-photos,#campus,.recognition,.honors,.voice-stage,#lectures article,#dispatches a,.books,#service article')){
     s.classList.add('unfold');observer.observe(s)
  }
  document.documentElement.classList.add('ready')

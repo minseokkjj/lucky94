@@ -48,7 +48,7 @@
   return '<path d="M'+(a*600)+' '+(44-h)+'v'+(h*2)+'"/>'
  }).join('')
  const sections=$$('main > section')
- $('#rail').innerHTML=sections.map((s,i)=>'<a href="#'+s.id+'" aria-label="'+['표지','두 수조와 천안','신문에 실린 이름','커피박 연구','강연과 토론','스승의 시간','논문 아카이브','전체 연보'][i]+'"><span>'+s.dataset.scene+'</span><i></i></a>').join('')
+ $('#rail').innerHTML=sections.map((s,i)=>'<a href="#'+s.id+'" aria-label="'+['표지','두 수조와 천안','신문에 실린 이름','커피박 연구','강연과 토론','스승의 시간','논문 아카이브','전체 연보','에필로그 · 오세천'][i]+'"><span>'+s.dataset.scene+'</span><i></i></a>').join('')
 
  const studies=[
   ['하수슬러지','기체의 흐름으로 입자를 움직이다','기체가 아래에서 위로 흐르면 하수슬러지 입자는 어떻게 움직일까? 연구진은 실험실 규모의 유동층에서 슬러지를 열처리해 고체연료의 성질을 개선하는 방법을 살폈다.',['F01']],

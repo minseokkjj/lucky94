@@ -185,3 +185,50 @@
  .ready .passage .label i,.ready .newsleaf .label i{transform:scaleX(0);transform-origin:left;transition:transform .95s var(--ease) .3s}
  .ready .in .label i{transform:scaleX(1)}
 }
+
+/* Epilogue. Let the portrait and the morning light move independently as the page enters. */
+#epilogue{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:calc(100svh - var(--head));outline:none}
+.sunrise,.sunrise:after,.sunrise img{position:absolute;inset:0}
+.sunrise{z-index:-1;pointer-events:none}
+.sunrise img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;transform:scale(calc(1 + .09 * var(--approach,0)))}
+.sunrise:after{content:"";background:linear-gradient(0deg,var(--night),#031728ac 18%,transparent 60%),linear-gradient(90deg,#051729eb,#0b1a2dbd 36%,transparent 55%,#16172d22)}
+.closing{position:relative;flex:1;display:flex;align-items:center;padding:clamp(48px,7svh,120px) 0 clamp(32px,5svh,88px)}
+.dawn-portrait{position:absolute;display:block;cursor:zoom-in;left:80%;top:51%;width:min(38vw,64svh,620px);transform:translate(-50%,calc(-50% + 40px * var(--approach,0)));--fade:linear-gradient(black 62%,#000e 69%,#0006 82%,transparent 98%);--edges:linear-gradient(90deg,transparent,black 19%,black 81%,transparent);-webkit-mask-image:var(--edges),var(--fade);-webkit-mask-composite:source-in;mask-image:var(--edges),var(--fade);mask-composite:intersect}
+.dawn-portrait img,.dawn-portrait:after{display:block;width:100%;height:auto;-webkit-mask:url(assets/profile-mask.svg) center/contain no-repeat;mask:url(assets/profile-mask.svg) center/contain no-repeat}
+.dawn-portrait img{filter:sepia(.24) saturate(.85) brightness(.92) contrast(1.08)}
+.dawn-portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#ffd680a6,transparent 40%,#261d3340 70%,#0e1d30b8),linear-gradient(0deg,#061a32a1,transparent 38%)}
+.closing-copy{position:relative;width:min(48%,680px);text-shadow:0 2px 21px #05122066}
+.closing-copy .label{color:#f6d599;margin-bottom:1.5rem}
+.closing-copy h2{font-size:clamp(2.45rem,min(4.32vw,7.7svh),5rem);line-height:1.37;letter-spacing:-.061em;margin-bottom:clamp(24px,4svh,56px)}
+.closing-copy p{font-size:clamp(1.06rem,min(1.31vw,2.28svh),1.5rem);line-height:1.9;max-width:27em;text-wrap:pretty}
+.closing-copy p+p{margin-top:1em}
+.closing-copy .final-words{font:700 clamp(1.42rem,min(2.09vw,3.49svh),2.52rem)/1.68 var(--serif);color:#f5d59f;letter-spacing:-.044em;margin-top:1.32em}
+.dawn-credit{display:flex;flex-wrap:wrap;gap:0 24px;font-size:clamp(.72rem,.85vw,.95rem);color:#c5cfd8;padding-bottom:clamp(20px,3.5svh,46px)}
+.dawn-credit a{display:inline-block;padding:5px 0}
+.dawn-credit a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:980px) and (min-aspect-ratio:1/1){
+ .closing-copy{width:51%}
+ .closing-copy h2{font-size:4.5vw}
+ .closing-copy p{font-size:1rem}
+ .closing-copy .final-words{font-size:clamp(1rem,2.5vw,1.35rem)}
+ .dawn-portrait{width:37vw}
+}
+@media(max-width:600px),(max-aspect-ratio:1/1){
+ #epilogue{--sky:min(44svh,88vw,580px)}
+ .sunrise{height:var(--sky)}
+ .sunrise img{object-position:69% 38%}
+ .sunrise:after{background:linear-gradient(0deg,var(--night) 1%,#04182ac7 14%,transparent 49%),linear-gradient(110deg,transparent 45%,#261f3530)}
+ .closing{display:block;padding:calc(var(--sky) * .83) 0 1.5rem}
+ .dawn-portrait{width:min(calc(var(--sky) * .77),67vw);left:73%;top:calc(var(--sky) * .5)}
+ .closing-copy{width:100%;max-width:540px;margin-inline:auto}
+ .closing-copy .label{margin-bottom:16px}
+ .closing-copy h2{font-size:clamp(1.8rem,8.4vw,3rem);margin-bottom:18px}
+ .closing-copy p{font-size:clamp(1rem,4.2vw,1.2rem);line-height:1.82}
+ .closing-copy .final-words{font-size:clamp(1.1rem,5.28vw,1.75rem);line-height:1.6;margin-top:1.28em}
+ .dawn-credit{max-width:540px;display:block;font-size:clamp(.64rem,2.95vw,.81rem)}
+ .dawn-credit span{display:block}
+ .dawn-credit a{padding:4px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ready .closing-copy.in .final-words{animation:enter 1.05s var(--ease) .45s backwards}
+}
