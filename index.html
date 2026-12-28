@@ -26,9 +26,9 @@
   <link rel="preload" as="image" href="assets/oh/cover.jpg">
   <link rel="stylesheet" href="style.css?v=10">
   <link rel="stylesheet" href="cinema.css?v=9">
-  <link rel="stylesheet" href="research.css?v=10">
+  <link rel="stylesheet" href="research.css?v=12">
   <script defer src="app.js?v=10"></script>
-  <script defer src="research.js?v=11"></script>
+  <script defer src="research.js?v=12"></script>
   <script defer src="assets/research/wrist.js"></script>
   <script defer src="media.js?v=9"></script>
 </head>
@@ -129,10 +129,11 @@
     <div class="bio-copy">
       <div class="kicker"><span class="slashes"></span> RADIOLOGIC TECHNOLOGIST</div>
       <h2 id="bio-head">방사선사 <em>오민석</em></h2>
-      <p class="hospital">서울대학교병원 운영 서울특별시보라매병원<br>영상의학과 <strong>혈관조영실</strong> · Angio</p>
+      <p class="hospital">서울대학교병원 운영 <strong>서울특별시보라매병원</strong><br><strong>현 재직</strong> · 영상의학과 혈관조영실 (Angio)</p>
       <dl class="positions">
         <div><dt>학력·면허</dt><dd>한서대학교 방사선학과 졸업<br>2017. 02. 28. 방사선사 면허 취득</dd></div>
-        <div><dt>근무 이력</dt><dd><b>현</b> 혈관조영실 <br><i>전</i> 일반촬영실 · CT실</dd></div>
+        <div><dt>임상실습</dt><dd>서울아산병원 · 서산중앙병원</dd></div>
+        <div><dt>근무 이력</dt><dd><i>전</i> 일반촬영실 · CT실　<b>현</b> 혈관조영실</dd></div>
         <div><dt>영상의학과</dt><dd><b>현</b> 학술팀　<i>전</i> 업무추진팀<br>일반촬영실 4번방 신규 장비 세팅 총괄</dd></div>
         <div><dt>외부 활동</dt><dd><i>전</i> 보라매파트너스 조직문화파트<br><small>2023. 06. — 2025. 05.</small></dd></div>
       </dl>
@@ -144,7 +145,17 @@
     <div class="theatre">
       <article class="take document license">
         <div class="picture"><img src="assets/oh/license.webp" alt="오민석의 방사선사 면허증 전체" width="1098" height="1460" loading="lazy" decoding="async"></div>
-        <div class="script"><div class="kicker"><span class="slashes"></span>2017. 02. 28. &nbsp; / &nbsp; LICENSE</div><h2>진로희망란에서<br><em>면허증으로.</em></h2><p>고등학교 때 진로희망란에 쓴 네 글자, 방사선사. 한서대 방사선학과에서 공부하고 국가시험에 합격해 내 이름으로 면허를 받았다.</p></div>
+        <div class="script"><div class="kicker"><span class="slashes"></span>2017. 02. 28. &nbsp; / &nbsp; LICENSE</div><h2>진로희망란에서<br><em>면허증으로.</em></h2><p>고등학교 때 진로희망란에 쓴 네 글자, 방사선사. 한서대에서 방사선학을 공부하고 두 병원에서 실습을 마친 뒤, 국가시험에 합격했다.</p>
+          <div class="training" aria-label="실습 및 재직 기관">
+            <div><span>임상실습</span><div class="institutes">
+              <a href="https://www.amc.seoul.kr/asan/main.do" target="_blank" rel="noopener noreferrer" aria-label="서울아산병원 공식 홈페이지"><img src="assets/research/seoul-asan.png" width="140" height="38" alt="서울아산병원"></a>
+              <a href="https://www.isjh.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="서산중앙병원 공식 홈페이지"><img src="assets/research/seosan.svg" width="180" height="45" alt="서산중앙병원"></a>
+            </div></div>
+            <div><span>현 재직</span><div class="institutes">
+              <a href="https://snurad.snu.ac.kr/main/index.php?m_cd=10&amp;ssk_id=3" target="_blank" rel="noopener noreferrer" aria-label="서울특별시보라매병원 영상의학과 구성원"><img src="assets/research/boramae.png" width="600" height="163" alt="서울대학교병원 운영 서울특별시보라매병원"></a>
+            </div></div>
+          </div>
+        </div>
       </article>
       <article class="take work">
         <div class="picture"><img src="assets/oh/general.webp" alt="일반촬영실에서 촬영 장비를 조정하고 있는 오민석" width="1234" height="1212" loading="lazy" decoding="async"></div>
@@ -175,8 +186,8 @@
     <div class="ct-copy">
       <div class="kicker"><span class="slashes"></span>CT &nbsp; / &nbsp; 3D VOLUME RENDERING</div>
       <h2 id="research-head">매끈한 영상에<br><em>가려진 한 줄.</em></h2>
-      <p>손목뼈에 가느다란 금이 갔다. CT 단면을 쌓아 만든 3차원 영상에선 골절선이 흐려지기도 한다. 뼈의 경계를 더 선명하게 재구성하면 어떨까?</p>
-      <p>손목 선상골절 환자 <strong>30명</strong>의 CT를 두 가지 알고리즘으로 재구성했다. 경력 10년 이상의 방사선사 <strong>5명</strong>이 영상을 평가했다.</p>
+      <p>CT 단면에 보이던 금이 3차원 영상에서는 흐려졌다. 같은 데이터로 골절선의 끝까지 보여 줄 수 있을까?</p>
+      <p>손목 선상골절 환자 <strong>30명</strong>의 CT를 <strong>0.45 mm</strong> 간격으로 재구성했다. 경력 10년 이상의 방사선사 5명이 Bone과 Standard 두 방식을 비교했다.</p>
       <a class="folio-link" href="#comparison">두 알고리즘 비교 <b>↓</b></a>
     </div>
   </section>
@@ -184,27 +195,45 @@
   <section class="folio-page comparison" id="comparison" aria-labelledby="result-head">
     <div class="result-copy">
       <div class="kicker"><span class="slashes"></span> RESULTS &nbsp; / &nbsp; 손목 선상골절</div>
-      <h2 id="result-head">가장 큰 차이는<br><em>골절선의 선명도.</em></h2>
-      <p>골절 경계가 얼마나 또렷한지 묻는 항목에서 두 방식의 차이는 5점 만점에 <strong>1.39점</strong>이었다. 손목의 가는 골절선을 살필 때 Bone을 추가로 활용할 근거가 됐다.</p>
+      <div class="results-readout" aria-live="polite" aria-atomic="true">
+        <div id="assess-copy"><h2 id="result-head">가장 큰 차이는<br><em>골절선의 선명도.</em></h2>
+        <p id="result-note">골절 경계가 얼마나 또렷한지 평가했다. Bone은 4.81점, Standard는 3.42점. 5점 만점에 <strong>1.39점</strong> 차이였다.</p></div>
+        <div id="contrast-copy" aria-hidden="true"><h2 id="contrast-head">가느다란 끝까지<br><em>얼마나 보일까?</em></h2>
+        <p>골절선 중앙과 끝에서 CT값의 차이를 쟀다. 끝부분에서 대비는 Bone이 <strong>13 HU</strong>, Standard가 <strong>83 HU</strong> 줄었다.</p></div>
+      </div>
       <button class="folio-link" type="button" data-entry="wrist" aria-haspopup="dialog">연구 방법과 한계 <b>↗</b></button>
     </div>
-    <figure class="evidence">
-      <figcaption>3차원 영상 평가 <span>평균 점수 · 5점 만점</span></figcaption>
-      <div class="legend"><span>Bone</span><span>Standard</span></div>
-      <div class="scorebars"></div>
-      <small>오민석 외 4인 · 연구 원고 표 6, 학회 발표자료 12쪽</small>
-    </figure>
+    <div class="results-panel">
+      <div class="result-switch" role="group" aria-label="연구 결과 선택">
+        <button type="button" aria-pressed="true" aria-controls="assess" data-result="assess">영상 평가</button>
+        <button type="button" aria-pressed="false" aria-controls="contrast" data-result="contrast">골절선의 중앙과 끝</button>
+      </div>
+      <figure class="evidence" id="assess">
+        <figcaption>3차원 영상 평가 <span>평균 점수 · 5점 만점</span></figcaption>
+        <div class="scorebars"></div>
+        <small>오민석 외 4인 · 연구 원고 표 6, 학회 발표자료 12쪽</small>
+      </figure>
+      <figure class="evidence" id="contrast" aria-hidden="true">
+        <figcaption>골절선의 대비 <span>평균 CT값 차이 · HU</span></figcaption>
+        <div class="contrast-plot"></div>
+        <small>오민석 외 4인 · 연구 원고 표 10, 학회 발표자료 15쪽</small>
+      </figure>
+    </div>
   </section>
 
   <section id="presentation" class="folio-page congress" aria-labelledby="congress-head">
-    <div class="congress-photo">
-      <img src="assets/oh/congress.webp" width="1315" height="658" loading="lazy" alt="제25회 대한CT영상기술학회 춘계학술대회 무대와 오민석의 발표 표지">
-      <button type="button" class="expand" data-zoom="assets/oh/congress.webp" aria-label="학회 발표 현장 크게 보기"></button>
-    </div>
+    <button type="button" class="group-photo" data-zoom="assets/research/chuncheon-2024.jpg" aria-label="춘계학술대회 단체사진 크게 보기">
+      <img src="assets/research/chuncheon-2024.jpg" width="1400" height="1050" loading="lazy" alt="제25회 대한CT영상기술학회 춘계학술대회 포토월 앞에 나란히 선 오민석과 동료들">
+      <span class="expand" aria-hidden="true"></span>
+    </button>
     <div class="congress-copy">
       <div class="kicker"><span class="slashes"></span>2024. 04. 27. &nbsp; / &nbsp; 춘천</div>
       <h2 id="congress-head">CT실에서 <em>학회 연단으로.</em></h2>
-      <p>춘천, 강원대학교 백령아트센터. 제25회 대한CT영상기술학회 춘계학술대회에서 제1저자로 연단에 올라 손목 골절선 연구를 발표했다.</p>
+      <p>강원대학교 백령아트센터에서 열린 제25회 대한CT영상기술학회 춘계학술대회. 동료들과 함께 쓴 손목 골절 연구를 제1저자로서 발표했다.</p>
+      <button type="button" class="podium" data-zoom="assets/oh/congress.webp" aria-label="학회 발표 현장 크게 보기">
+        <img src="assets/oh/congress.webp" width="1315" height="658" loading="lazy" alt="학회 연단과 스크린에 띄운 영문 발표 표지">
+        <span>구연 발표 현장 <b aria-hidden="true">＋</b></span>
+      </button>
       <div class="links"><a href="https://ebook-product.kyobobook.co.kr/scholar/4010069093653" target="_blank" rel="noopener noreferrer">초록집 43–45쪽 ↗</a><a href="https://webzine.krta.or.kr/healthy-organization/2024-대한ct영상기술학회-제25회-춘계학술대회-개최/" target="_blank" rel="noopener noreferrer">학회 개최 기록 ↗</a></div>
     </div>
   </section>
@@ -485,7 +514,7 @@
 </main>
 <footer>
   <a href="#home" class="wordmark" aria-label="Lucky 94 첫 화면">LUCKY<i>94</i></a>
-  <small>오민석 제공 사진·영상 및 투자 기록 · <a href="assets/research/credits.txt" target="_blank" rel="noopener">프로필과 해부 모형 출처 ↗</a> · <a href="assets/gear/credits.txt" target="_blank" rel="noopener">기기 사진 출처 ↗</a></small>
+  <small>오민석 제공 사진·영상 및 투자 기록 · <a href="assets/research/credits.txt" target="_blank" rel="noopener">사진·로고·해부 모형 출처 ↗</a> · <a href="assets/gear/credits.txt" target="_blank" rel="noopener">기기 사진 출처 ↗</a></small>
   <a class="back" href="#home">처음으로</a>
 </footer>
 <dialog id="folio" aria-labelledby="folio-title">

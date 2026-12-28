@@ -1,4 +1,4 @@
-// Aggregate study measures only. Manuscript table 6 and conference slide 12.
+// Aggregate study measures only. Wrist study tables 6 and 10, conference slides 12 and 15.
 (() => {
   const scores = [
     ['골절 형태',4.59,3.66],
@@ -25,6 +25,30 @@
   const bar=(name,v,max,unit='')=>'<div class="meter"><span>'+name+'</span><div><i style="--length:'+100*v/max+'%"></i></div><b>'+Number(v).toFixed(2)+unit+'</b></div>';
   const bars=scores.map(([label,b,s])=>'<div class="pair"><h3>'+label+'</h3>'+bar('Bone',b,5)+bar('Standard',s,5)+'</div>').join('');
   document.querySelector('.scorebars').innerHTML=bars;
+  // Endpoint positions share a single vertical scale. Keep the numbers in HTML for screen readers.
+  const contrasts = [['Bone',760,747],['Standard',471,388]];
+  const plot='<div class="endpoints"><span>중앙부</span><span>끝부분</span></div><div class="slope">'+
+    contrasts.map(([name,center,end])=>{
+      const y=value=>(900-value)/6.5;
+      return '<div class="trace" style="--from:'+y(center)+'%;--to:'+y(end)+'%">'+
+        '<span>'+name+'</span><b>'+center+'</b>'+
+        '<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="'+y(center)+'" x2="100" y2="'+y(end)+'" vector-effect="non-scaling-stroke" /></svg>'+
+        '<b>'+end+'</b></div>';
+    }).join('')+'</div>';
+  document.querySelector('.contrast-plot').innerHTML=plot;
+
+  // Both views occupy the same grid cells so switching charts preserves swipe positions.
+  const switches=document.querySelectorAll('[data-result]');
+  for(const button of switches)button.addEventListener('click',()=>{
+    for(const option of switches){
+      const active=option===button, id=option.dataset.result;
+      option.setAttribute('aria-pressed',active);
+      document.getElementById(id).setAttribute('aria-hidden',!active);
+      const copy=document.getElementById(id+'-copy');
+      copy.setAttribute('aria-hidden',!active);
+      if(active)document.getElementById('comparison').setAttribute('aria-labelledby',copy.querySelector('h2').id);
+    }
+  });
   const angles = [1,1.4,3.6,4.9,4.2,2.9].map((n,j)=>'<div style="--scale:'+n/5+'"><b>'+n.toFixed(1)+'</b><i></i><span>'+(30+5*j)+'°</span></div>').join('');
   const papers={
     wrist:{
@@ -32,10 +56,11 @@
       authors:'오민석 · 강선우 · 황유하 · 윤승민 · 김인수',
       source:'제25회 대한CT영상기술학회 춘계학술대회 초록집 43–45쪽 · 2024. 04. 27.',
       intro:'표면을 매끄럽게 보여 주는 Standard 방식에서 손목의 가는 골절선이 흐려지는 경우가 있었다. 같은 CT 데이터를 뼈의 경계를 강조하는 Bone 방식으로도 재구성했다.',
-      figure:'<h3>영상 평가 점수 <small>5점 만점</small></h3>'+bars,
-      text:'2023년 12월부터 2024년 1월까지 보라매병원 응급실에서 손목 선상골절 소견을 받은 30명의 영상을 비교했다. 절편 두께는 0.9 mm, 재구성 간격은 0.45 mm였다. 경력 10년 이상의 방사선사 5명이 평가했다.',
-      finding:'세 항목 모두 Bone의 평균 점수가 높았다. 골절 경계의 선예도에서 차이가 가장 컸다. 연구 범위는 손목의 3차원 영상 품질이며 다른 부위나 진단 정확도까지 일반화하기는 어렵다.',
-      refs:'연구 원고 표 6과 발표자료 12쪽의 항목별 평균 점수.',
+      figure:'<h3>영상 평가 점수 <small>5점 만점</small></h3>'+bars+
+        '<h3>골절선의 대비 <small>평균 CT값 차이 · HU</small></h3><div class="contrast-plot">'+plot+'</div><small>골절선의 중앙과 끝에서 각각 최댓값과 최솟값의 차이를 구했다.</small>',
+      text:'2023년 12월부터 2024년 1월까지 보라매병원 응급실에서 손목 선상골절 소견을 받은 30명의 영상을 비교했다. 두께 0.9 mm의 단면을 0.45 mm 간격으로 절반씩 겹쳐 쌓았다. 경력 10년 이상의 방사선사 5명이 3차원 영상을 평가했고, 두 방식으로 재구성한 단면에서는 골절선의 중앙과 끝에서 CT값을 쟀다.',
+      finding:'Bone은 세 항목 모두에서 평균 점수가 높았다. 특히 골절 경계의 선명도에서 1.39점 앞섰다. 골절선이 가늘어지는 끝부분에서도 Bone의 대비는 중앙보다 13 HU만 낮았다. 손목 영상의 품질을 비교한 연구여서 실제 골절 진단의 정확도가 높아졌는지는 알 수 없다.',
+      refs:'오민석 등 연구 원고 표 6·10 및 학회 발표자료 12·15쪽. 30명 집계값.',
       more:link('https://ebook-product.kyobobook.co.kr/scholar/4010069093653','초록집 서지')+link('https://ksctt.gabia.io/bbs/board.php?bo_table=conference&wr_id=448','학회 자료실')
     },
     neck:{
@@ -43,10 +68,11 @@
       authors:'김재환 · 공진호 · 이길휘 · 노성민 · 오민석 · 조용성 · 김인수',
       source:'제58차 대한방사선사 학술대회 구연 초록 94–95쪽 · 2023',
       intro:'입을 벌리거나 목을 움직이기 어려운 외상 환자의 두 번째 목뼈를 어떻게 촬영할까? 측면 영상에서 환자별로 X선이 들어가는 각도를 정하는 방법을 연구했다.',
-      figure:'<h3>입사각에 따른 모형 영상 평가 <small>5점 만점</small></h3><div class="angles">'+angles+'</div>',
-      text:'경추 모형에 목 보호대를 채운 뒤 입사각을 30°부터 55°까지 5°씩 바꿔 촬영했다. 방사선사 10명이 두 번째 목뼈의 치아돌기가 얼마나 잘 보이는지 평가했다.',
-      finding:'모형에서는 45°에서 4.9점으로 가장 높았다. 실제 환자 10명의 측면 영상을 바탕으로 정한 각도는 34°에서 48°까지 달랐다. 모형의 최고점을 모든 환자에게 일률적으로 적용할 수 없는 이유다.',
-      refs:'김재환 등 연구 원고 표 1·3·5. 그래프는 경추 모형 실험 결과.',
+      figure:'<h3>입사각에 따른 모형 영상 평가 <small>5점 만점</small></h3><div class="angles">'+angles+'</div>'+
+        '<div class="angle-model"><small>모형에서 도출한 식</small><strong>중심 X선 입사각 = 112° − 측정각</strong></div>',
+      text:'경추 모형에 목 보호대를 채운 뒤 입사각을 30°부터 55°까지 5°씩 바꿔 촬영했다. 방사선사 10명이 두 번째 목뼈의 치아돌기가 얼마나 잘 보이는지 평가했다. 측면 영상에서 턱 끝과 첫째 목뼈의 후결절을 잇는 선이 뒤통수 가장자리와 이루는 각도는 67°였다.',
+      finding:'모형에서 가장 높은 점수는 입사각 45°일 때의 4.9점이었다. 이 각도와 측정각 67°를 더한 112°에서 환자별 측정각을 뺐다. 열 명의 입사각은 34°에서 48°까지 달랐다. 더 많은 사례에서 이 식이 유효한지 검토할 필요가 있다.',
+      refs:'김재환 등 연구 원고 식 1 및 표 1·3·5. 그래프는 경추 모형 실험 결과.',
       more:link('https://fund.bscu.ac.kr/bbs/radiology/634/37141/download.do#page=28','구연 초록집 PDF')+link('https://www.bscu.ac.kr/bbs/radiology/634/31771/artclView.do','초록집 게시처')
     },
     chest:{
@@ -54,10 +80,11 @@
       authors:'신현진 · 이길휘 · 오민석 · 조용성 · 김인수',
       source:'서울특별시보라매병원 · 공동 연구 원고',
       intro:'흉부를 촬영할 때 자동노출제어장치의 감도를 바꾸면 방사선량과 화질은 어떻게 달라질까? 흉부 모형으로 조건별 변화를 살폈다.',
-      figure:'<h3>흉부 모형의 입사표면선량 <small>μGy</small></h3><div class="pair">'+bar('S200',182.14,200)+bar('S400',91.48,200)+'</div><small>구리 0.1 mm와 알루미늄 1 mm의 여과 조건을 유지했다.</small>',
-      text:'감도 세 가지와 여과 조건 세 가지를 조합해 총 아홉 조건으로 각각 10회씩 촬영했다. 그래프는 이 중 필터가 같은 두 조건을 비교한 것이다.',
-      finding:'감도를 S200에서 S400으로 바꿨을 때 모형의 입사표면선량은 49.77% 감소했고 영상 평점도 소폭 낮아졌다. 실제 환자에서 같은 감소율이 나타난다고 해석할 수는 없다.',
-      refs:'신현진 등 연구 원고 표 3·7. 흉부 모형 측정값.'
+      figure:'<h3>흉부 모형의 입사표면선량 <small>μGy</small></h3><div class="pair">'+bar('S200',182.14,200)+bar('S400',91.48,200)+'</div>'+
+        '<h3>면적선량 <small>μGy·m²</small></h3><div class="pair">'+bar('S200',30.47,35)+bar('S400',15.26,35)+'</div><small>구리 0.1 mm와 알루미늄 1 mm의 여과 조건을 유지했다.</small>',
+      text:'감도 세 단계와 필터 세 종류를 조합해 아홉 조건으로 각각 10회씩 촬영했다. 양쪽 폐와 심장 부위에서 영상 신호가 잡음에 비해 얼마나 강한지 측정했다. 이 중 여덟 조건은 화질도 평가했다.',
+      finding:'필터를 그대로 두고 감도를 S200에서 S400으로 바꿨다. 입사표면선량은 49.77%, 면적선량은 49.92% 줄었다. 세 부위의 신호대잡음비가 모두 낮아졌고 영상 평점도 소폭 떨어졌다. 모형 실험이라 실제 환자에게 같은 감소율을 기대하기는 어렵다.',
+      refs:'신현진 등 연구 원고 표 3·4·6·7. 흉부 모형 측정값.'
     },
     student:{
       role:'학부 공동 발표 · 1조',label:'복부지방 측정',title:'초음파와 CT로 측정한 복부지방 두께 비교',
@@ -65,8 +92,8 @@
       source:'한서대학교 방사선학과 · 학부 공동 발표자료',
       intro:'같은 사람의 복부지방을 초음파와 CT로 재면 두께가 같을까? 대학 시절 여덟 명이 한 조를 이뤄 두 검사의 차이를 살펴봤다.',
       figure:'<div class="study-count"><div><b>6</b>참여자 수</div><div><b>2</b>검사 방법</div><div><b>3</b>측정 부위</div></div>',
-      text:'남녀 각 3명을 대상으로 복막전지방, 피하지방, 내장지방의 두께를 측정했다. 신체계측 결과와 함께 두 영상 검사에서 얻은 값을 비교했다.',
-      finding:'초음파 탐촉자를 누르는 힘이나 숨을 쉬는 시점에 따라 값이 달라질 수 있었다. 측정 위치와 조건을 일관되게 맞추는 일이 과제로 남았다.',
+      text:'남녀 각 3명을 대상으로 복막전지방, 피하지방, 내장지방의 두께를 측정했다. 초음파 장비는 GE LOGIQ P6 PRO, CT는 Toshiba Aquilion CXL을 사용했다. 같은 여섯 사람의 측정값을 검사 방법과 부위별로 비교했다.',
+      finding:'세 부위 모두 CT로 측정한 평균 두께가 더 컸다. 두 검사의 차이는 피하지방에서 가장 크고 내장지방에서 가장 작았다. 초음파 탐촉자로 배를 누르는 힘이나 호흡에 따라 두께가 달라질 수 있어 측정 조건을 맞추는 일이 과제로 남았다.',
       refs:'한서대학교 방사선학과 1조 발표자료 4–14쪽. 제목은 발표 내용을 요약했다.'
     }
   };
